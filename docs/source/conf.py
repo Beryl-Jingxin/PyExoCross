@@ -18,12 +18,9 @@
 # -- Project information -----------------------------------------------------
 
 project = 'PyExoCross'
-copyright = '2023, Jingxin Zhang'
+copyright = '2021-2026, Jingxin Zhang'
 author = 'Jingxin Zhang'
 
-# The full version, including alpha/beta/rc tags
-release = '1'
-version = '1.0'
 
 
 # -- General configuration ---------------------------------------------------
@@ -35,7 +32,13 @@ version = '1.0'
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'extensions'))
+
 extensions = [
+    'notebookcell',
     'myst_parser',
     'sphinx.ext.duration',
     'sphinx.ext.doctest',
@@ -108,8 +111,12 @@ pygments_style = None
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = 'bizstyle'
-# html_theme = 'alabaster'
+html_theme = 'sphinx_book_theme'
+html_title = 'PyExoCross'
+html_logo = 'favicon.ico'
+html_theme_options = {'logo': {'text': 'PyExoCross'}}
+html_sidebars = {'**': ['navbar-logo.html', 'sidebar-search.html', 'sbt-sidebar-nav.html']}
+myst_heading_anchors = 3
 
 
 # -- Options for EPUB output
@@ -125,6 +132,7 @@ epub_show_urls = 'footnote'
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
+html_js_files = ['search-sections.js']
 html_css_files = [
     'table-center.css',
 ]

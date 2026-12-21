@@ -3,13 +3,13 @@
 Please provide the line lists, temperature step ``Ntemp`` and the
 maximum of the temperature ``Tmax``.
 
-``Ntemp`` is always set as ``1`` K.
+Set `Ntemp` to the desired temperature step in kelvin.
 
 ``Tmax`` can be set by yourself and the definition file ``.def`` from
 the ExoMol database provides the maximum temperature of each molecule
 for reference.
 
-The temperatures are start from 1 K to ``Tmax`` K in the output file.
+The first output temperature equals the temperature step.
 
 The partition functions equation is:
 
@@ -17,9 +17,21 @@ $$
    Q(T)=\sum_n g_n^{\textrm{tot}} e^{-c_2\tilde{E}_n/T}.
 $$
 
-*Example*
 
-```bash
+```{figure} images/previews/partitionfunc.png
+:alt: Partition functions of six molecules as a function of temperature.
+
+Partition functions of six molecules as a function of temperature. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/partition__H2O_CO2_SO2_HCN_CO_NO.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-partitionfunc>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/partitionfunc.md).
+
+## Example: ExoMol
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                CO2
@@ -55,11 +67,12 @@ ChunkSize                               1000000
 Ntemp                                   1                         # The number of temperature steps
 Tmax                                    5000                      # Maximal temperature in K 
 ```
+````
 
-**Note**
-
+```{note}
 For HITRAN/HITEMP input, partition functions are calculated directly from the
 line list records; format conversion and quantum number settings are not
 required. \
 At high temperature, the result may differ from HITRAN/TIPS values because a `.par` file is a transition list and may not contain a complete set
 of high energy states.
+```

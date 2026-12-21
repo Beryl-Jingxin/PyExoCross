@@ -87,7 +87,10 @@ The population model and pressure-broadening model are independent. Methods
 `T`, `D`, and `P` use the same broadening inputs as LTE cross sections. For
 example, fixed reference parameters for an $\rm{H}_2$/He mixture can be supplied as:
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Broadeners                              H2       He
 Ratios                                  0.85     0.15
 GammaBroadening                         0.06     0.03
@@ -95,6 +98,7 @@ NBroadening                             0.60     0.30
 Profile                                 SciPyVoigt
 LorentzianHWHM(Y/N)                     N          0.5
 ```
+````
 
 The four lists correspond by position. `GammaBroadening` is the reference
 Lorentzian HWHM coefficient in $\rm{cm}^{-1}\rm{bar}^{-1}$ at 296 K;
@@ -111,9 +115,15 @@ For method `T`, the profile temperature is `Trot`. Method `D` also uses
 `Trot`. Custom broadening is ignored by Doppler and Gaussian profiles. Setting
 `LorentzianHWHM(Y/N)` to `Y` supplies a final constant HWHM and takes priority.
 
-*Example*
 
-```bash
+See the {ref}`CLI to API parameter mapping <mapping-nonlte>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/nonlte.md).
+
+### Example: ExoMol
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                MgH
@@ -195,8 +205,12 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMolHR
 Molecule                                NO
@@ -272,8 +286,12 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                NO
@@ -357,6 +375,7 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 ## Custom Vibrational density
 
@@ -384,9 +403,12 @@ $$
 
 Only `Trot` determines the temperature grid in method `D`.
 
-*Example*
+### Example: ExoAtom
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoAtom
 Atom                                    Ar
@@ -464,6 +486,7 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 ## Custom rovibrational population
 
@@ -488,9 +511,12 @@ Neither intensity nor emission formula depends on `Temperatures`.
 Stick intensities are unchanged when only that input changes; broadened cross sections can change
 through a temperature-dependent line profile.
 
-*Example*
+### Example: ExoAtom
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoAtom
 Atom                                    Ar
@@ -568,3 +594,4 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-40                     # Default value is 1e-30 cm2/molecule
 ```
+````

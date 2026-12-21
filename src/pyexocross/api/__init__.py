@@ -473,9 +473,14 @@ def run(inp_filepath, force_reload=False, verbose=None, log='auto'):
     >>> import pyexocross as px
     >>> px.run('/path/to/MgH_ExoMol.inp')
     """
+    from ..opacity.inp import exportInput, outputPath
+
     options = {'log': log}
     if verbose is not None:
         options['verbose'] = verbose
+    opacity_path = outputPath(inp_filepath)
+    if opacity_path is not None:
+        return exportInput(inp_filepath, opacity_path, force_reload=force_reload, **options)
     resolved_verbose = _prepare_output(inp_filepath, options)
     with output_context(resolved_verbose):
         config = Config(inp_filepath=inp_filepath, force_reload=force_reload)

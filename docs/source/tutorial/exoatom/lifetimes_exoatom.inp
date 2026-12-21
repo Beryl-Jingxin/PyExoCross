@@ -1,0 +1,36 @@
+# Data source #
+Database                                ExoAtom
+Atom                                    Ar
+Dataset                                 NIST
+SpeciesID                               666
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/ExoAtom/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/Ar_NIST_life.log
+
+
+# Functions #
+Conversion                              0
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        0
+Lifetimes                               1
+OscillatorStrengths                     0
+StickSpectra                            0
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               1
+NCPUfiles                               1
+ChunkSize                               10000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Calculate lifetimes #
+Compress(Y/N)                           N                         # If Y, save as .states.bz2 file; otherwise, save as .states file

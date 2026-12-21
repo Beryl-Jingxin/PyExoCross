@@ -1,5 +1,7 @@
 # Filters
 
+See the [CLI to API parameter mapping](python_api/inp_mapping.md) to translate input-file settings into Python keyword arguments.
+
 `Y/N`: `Y`, `YES`, `Yes`, `yes` and `N`, `NO`, `No`, `no` all can work. \
 If you don't use it, write `N` here. You don't need to change the content behind it. \
 If after using filters, the program gets an empty result, then you will receive an warning to ask you write new filter values to icrease the range.
@@ -35,7 +37,7 @@ Inside `[]` use `,` and `;` don't write any blank inside the `[]`. Outside `[]`,
 For one quantum number label, write in one `[]`, you can provide the quantum number values for upper and lower states, and seperated by `,`. \
 For one quantum number label, write in one `[]`, you can provide more than one pair of values, and seperated by `;`.
 
-*Example*
+### Example 1
 
 `v1[]` means you want quantum number label v1 and you want all quantum number values of this label v1. \
 `v1[1,0]` means you want quantum number label v1 and you want the upper QN = 1 and lower QN = 0. So v1' = 1 and v1" = 0. \
@@ -48,26 +50,34 @@ For one quantum number label, write in one `[]`, you can provide more than one p
 * ExoMolHR database provides the quantum number labels and formats table at [link](https://www.exomol.com/exomolhr/qn/).
 * HITRAN2020 supplementary material ([link](https://hitran.org/media/refs/HITRAN_QN_formats.pdf)) provides the notation and format for quanta identifications for reference.
 
-***Note***
-
+```{note}
 You can define the quantum number column name by yourself, but please make sure it has letters without any blanks.
 e.g. 'c1', 'c2', 'v1', 'v2', 'electronicState', 'electronic_state', '1v', '2v', 'M/E/C'.
 Wrong format of the quantum number column nams: '1', '2', 'electronic state'.
+```
 
-*Example*
+### Example 2
 
 Save all of `+/-`, all of `e/f`, and part of `v` (v'=1 and v"=any + v'=2 and v"=2 + v'=2 and v"=1 + v'=any and v"=0) quantum numbers into the result file.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 UncFilter(Y/N)                          y          0.01           # If Y, default value 0.01 cm-1
 Threshold(Y/N)                          yes        1e-30          # If Y, default value 1e-30 cm/molecule
 QNsFilter(Y/N)                          Y          +/-[]   e/f[]   v[1,;2,2;2,1;,0]  
 ```
+````
 
 Don't use uncertainty and threshold filters. Don't save quantum numbers into the result file.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 UncFilter(Y/N)                          N          0.01           # If Y, default value 0.01 cm-1
 Threshold(Y/N)                          No         1e-30          # If Y, default value 1e-30 cm/molecule
 QNsFilter(Y/N)                          no
 ```
+````

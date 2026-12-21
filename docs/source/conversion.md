@@ -64,13 +64,19 @@ In the standard HITRAN2004 format, both global and local quantum numbers have 15
 
 `ConvThreshold(Y/N)`: If it is yes, the value is the minimum intensity you require, in unit of cm/molecule.
 
+
+See the {ref}`CLI to API parameter mapping <mapping-conversion>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/conversion.md).
+
 ## Convert data format from ExoMol to HITRAN
 
 **For ExoMol database**
 
-*Example*
+### Example: ExoMol
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                MgH
@@ -121,12 +127,16 @@ LocalQNFormat                           %5.1f         %2s
 ConvUncFilter(Y/N)                      Y          0.01           # If Y, default value 0.01 cm-1
 ConvThreshold(Y/N)                      Y          1e-30          # If Y, default value 1e-30 cm/molecule
 ```
+````
 
 **For ExoMolHR database**
 
-*Example*
+### Example: ExoMolHR
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMolHR
 Molecule                                NO
@@ -171,12 +181,16 @@ LocalQNFormat                           %7.1f          %1s
 ConvUncFilter(Y/N)                      N          0.01           # If Y, default value 0.01 cm-1
 ConvThreshold(Y/N)                      Y          1e-30          # If Y, default value 1e-30 cm/molecule
 ```
+````
 
 **For ExoAtom database**
 
-*Example*
+### Example: ExoAtom
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoAtom
 Atom                                    Li
@@ -225,14 +239,18 @@ LocalQNFormat                           %5.1f   %2s
 ConvUncFilter(Y/N)                      N          0.01           # If Y, default value 0.01 cm-1
 ConvThreshold(Y/N)                      N          1e-30          # If Y, default value 1e-30 cm/molecule
 ```
+````
 
 ## Convert data format from HITRAN to ExoMol
 
 **For HITRAN and HITEMP databases**
 
-*Example*
+### Example: HITRAN
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                NO
@@ -279,9 +297,10 @@ LocalQNFormat                           %1s     %2s      %1s     %5s
 ConvUncFilter(Y/N)                      N          0.01           # If Y, default value 0.01 cm-1
 ConvThreshold(Y/N)                      N          1e-30          # If Y, default value 1e-30 cm/molecule
 ```
+````
 
-**Note**
-
+```{note}
 1. ExoMol format definition files `.def`, `.def.json`, and `.adef.json` (available at [exomol.com](https://www.exomol.com/)) provide the labels and formats of the quantum numbers for each species for reference.
 2. ExoMolHR format can be found from ExoMolHR website [https://www.exomol.com/exomolhr/qn/](https://www.exomol.com/exomolhr/qn/).
 3. HITRAN2020 supplementary material ([link](https://hitran.org/media/refs/HITRAN_QN_formats.pdf)) provides the notation and format for quanta identifications for reference.
+```

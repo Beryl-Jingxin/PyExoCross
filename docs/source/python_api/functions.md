@@ -2,9 +2,13 @@
 
 All functions are accessible from the top-level `pyexocross` namespace:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 import pyexocross as px
 ```
+````
 
 Every function accepts either:
 - An `.inp` file path via `inp_filepath`, **or**
@@ -52,6 +56,9 @@ CPU formulas are used for:
 If `device='GPU'` but no compatible backend is available, PyExoCross falls
 back to CPU formulas.
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 # Default CPU mode
 px.cross_sections(..., device='CPU')
@@ -77,15 +84,20 @@ px.cross_sections(..., device='GPU', gpu_backend='CuPy-CUDA')
 # Force PyTorch MPS only
 px.cross_sections(..., device='GPU', gpu_backend='MPS')
 ```
+````
 
 ---
 
 ## `px.load`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 data = px.load(..., cache='auto', cache_dir=None, max_memory=512,
                all_transitions=False)
 ```
+````
 
 Loads and preprocesses reusable ExoMol, ExoAtom, ExoMolHR, HITRAN, or HITEMP
 data. `auto` keeps small inputs in memory and converts large inputs to Parquet;
@@ -157,6 +169,9 @@ LoadedData but do not read or expand transitions.
 
 **Example**
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 data = px.load(
     database='ExoMol',
@@ -189,11 +204,15 @@ px.lifetimes(data=data)
 px.cooling_functions(data=data)
 px.oscillator_strengths(data=data)
 ```
+````
 
 The original direct API remains available and still performs loading,
 preprocessing, calculation, and saving in one call.
 
 The direct API can also use the same cache without calling `px.load`:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.conversion(..., cache='auto')
@@ -204,6 +223,7 @@ px.stick_spectra(..., cache='auto')
 px.cross_section(..., cache='auto')
 px.stick_spectra_cross_section(..., cache='auto')
 ```
+````
 
 With `cache_dir=None`, PyExoCross stores persistent files in
 `<read_path>/<data_info>/.pyexocross_cache/`. Initial conversion takes extra
@@ -221,11 +241,15 @@ The actual memory usage of the loaded transition data is also checked, and PyExo
 This parameter does not affect the cache selection when `cache='parquet'` or `cache='none'` is explicitly set.
 It does not cap the total memory used by the process, including states, calculation arrays, and GPU memory.
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.load(..., cache='auto', max_memory=2048)  # Allow up to 2 GiB for transitions
 px.load(..., cache='auto', max_memory=128)   # Prefer Parquet for large inputs
 px.load(..., cache='auto', max_memory=0)     # Stream original transition files
 ```
+````
 
 In auto mode, PyExoCross first estimates memory use from the selected transition files. \
 Inputs estimated above the threshold use Parquet. \
@@ -262,9 +286,13 @@ stored in `.pyexocross_cache` beside the source `.par` or `.csv` file.
 
 ## `px.run`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.run(inp_filepath, force_reload=False)
 ```
+````
 
 Run **all** enabled functions from an `.inp` configuration file.  This is the
 programmatic equivalent of running `python3 run.py -p <inp_filepath>` from the
@@ -277,12 +305,15 @@ command line.
 | `inp_filepath` | `str` | Yes | Path to the `.inp` configuration file |
 | `force_reload` | `bool` | No | Force re-parse of `.inp` even when cached in current Python process (default: `False`) |
 
-***Note***
-
+```{note}
 If you edit the same `.inp` file repeatedly in a long-lived session (e.g. Jupyter),
 use `force_reload=True` to avoid reusing stale cached parameters.
+```
 
 **Example**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.run('/path/to/MgH_ExoMol.inp')
@@ -290,14 +321,19 @@ px.run('/path/to/MgH_ExoMol.inp')
 # Re-read updated .inp content in the same session
 px.run('/path/to/MgH_ExoMol.inp', force_reload=True)
 ```
+````
 
 ---
 
 ## `px.download`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.download(database, file_path=None, **kwargs)
 ```
+````
 
 Download database files from external servers. Supported databases are ExoMol, ExoMolHR, ExoAtom, and HITRAN.
 
@@ -310,6 +346,7 @@ Download database files from external servers. Supported databases are ExoMol, E
 | `species_info` | `dict` | Yes | Molecule/isotopologue or atom configuration dictionary. |
 | `download` | `bool` | Yes | If `True` (default), download the files. If `False`, only generate the URL file. |
 | `wn_range` | `list` | Optional | Filter transitions by wavenumber range (cm⁻¹). |
+| `wl_range` | `list` | Optional | Filter transitions by wavenumber range (nm) only for ExoMolHR. |
 | `T` | `int` | Optional | Temperature in Kelvin. |
 | `threshold` | `float` | Optional | Minimum line intensity threshold in cm/molecule. |
 | `dataset` | `str` or `list[str]` | Optional | Select ExoMol datasets per isotopologue, or select an ExoAtom dataset. |
@@ -318,6 +355,7 @@ Download database files from external servers. Supported databases are ExoMol, E
 
 Inside `species_info`, you can configure the following optional settings:
 - **`wn_range`** (list/tuple of `[wn_min, wn_max]`): Filter transitions by wavenumber range (cm⁻¹). Supported by ExoMol (downloads only segmented transition files fully within range), ExoMolHR, and HITRAN.
+- **`wl_range`** (list/tuple of `[wl_min, wl_max]`): Query ExoMolHR by wavelength range (nm). For each ExoMolHR online query, specify exactly one of `wn_range` and `wl_range`.
 - **`T`** or **`temperature`** (int): Temperature in Kelvin. Required for ExoMolHR online query downloads.
 - **`threshold`** or **`Smin`** (float): Minimum line intensity threshold in cm/molecule. Required for ExoMolHR online query downloads to filter out weaker lines.
 - **`dataset`** (str or list of str): For ExoMol, select one or more datasets for each isotopologue. If omitted, download the dataset marked recommended by the ExoMol API. For ExoAtom, use `'NIST'` or `'Kurucz'`.
@@ -325,13 +363,16 @@ Inside `species_info`, you can configure the following optional settings:
 | Database | Required Parameters | Optional Parameters |
 | :--- | :--- | :--- |
 | `'ExoMol'` | `database`, `file_path`, `species_info`, `download` | `dataset`, `wn_range` |
-| `'ExoMolHR'` | `database`, `file_path`, `species_info`, `download` | `T`, `threshold`, `wn_range` |
+| `'ExoMolHR'` | `database`, `file_path`, `species_info`, `download` | `T`, `threshold`, `wn_range` or `wl_range` |
 | `'ExoAtom'`| `database`, `file_path`, `species_info`, `download` | `dataset` |
 | `'HITRAN'` | `database`, `file_path`, `species_info`, `download` | `wn_range` |
 
 **Examples**
 
 ### ExoMol Download
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.download(
     database='ExoMol',
@@ -348,8 +389,12 @@ px.download(
     download=True,
 )
 ```
+````
 
 ### ExoMolHR Download
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.download(
     database='ExoMolHR',
@@ -360,14 +405,18 @@ px.download(
             '25Mg-1H': {'T': 1000, 'wn_range': [0, 500], 'threshold': 1e-30},
         },
         'AlH': {
-            '27Al-1H': {'T': 500, 'wn_range': [0, 500], 'threshold': 1e-30}
+            '27Al-1H': {'T': 500, 'wl_range': [500, 5000], 'threshold': 1e-30}
         },
     },
     download=True,
 )
 ```
+````
 
 ### ExoAtom Download
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.download(
     database='ExoAtom',
@@ -380,8 +429,12 @@ px.download(
     download=True,
 )
 ```
+````
 
 ### HITRAN Download
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.download(
     database='HITRAN',
@@ -398,10 +451,14 @@ px.download(
     download=True,
 )
 ```
+````
 
 ### Generating URLs Only
 
 If you only want to generate the list of URLs to be downloaded later, set `download=False`:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.download(
@@ -411,6 +468,7 @@ px.download(
     download=False,
 )
 ```
+````
 
 This will save the URLs to `/path/to/ExoMol/url/exomol__urls.txt` and print them to the console.
 
@@ -418,9 +476,13 @@ This will save the URLs to `/path/to/ExoMol/url/exomol__urls.txt` and print them
 
 ## `px.conversion`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.conversion(inp_filepath=None, **kwargs)
 ```
+````
 
 Convert between ExoMol/ExoMolHR/ExoAtom and HITRAN line list formats.
 
@@ -458,14 +520,21 @@ Convert between ExoMol/ExoMolHR/ExoAtom and HITRAN line list formats.
 
 **Legacy Aliases**
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.convert_exomol_to_hitran(...)     # Sets conversion_format='HITRAN'
 px.convert_exomolhr_to_hitran(...)   # Sets conversion_format='HITRAN'
 px.convert_exoatom_to_hitran(...)    # Sets conversion_format='HITRAN'
 px.convert_hitran_to_exomol(...)     # Sets conversion_format='ExoMol'
 ```
+````
 
 **Example**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.conversion(
@@ -483,14 +552,19 @@ px.conversion(
     local_qn_format_list=['%5.1f', '%2s'],
 )
 ```
+````
 
 ---
 
 ## `px.partition_functions`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.partition_functions(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate partition functions $Q(T) = \sum_n g_n^{\text{tot}} \exp(-c_2 \tilde{E}_n / T)$.
 
@@ -518,6 +592,9 @@ Calculate partition functions $Q(T) = \sum_n g_n^{\text{tot}} \exp(-c_2 \tilde{E
 
 **Example**
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.partition_functions(
     database='ExoMol',
@@ -531,14 +608,19 @@ px.partition_functions(
     tmax=5000,
 )
 ```
+````
 
 ---
 
 ## `px.specific_heats`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.specific_heats(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate specific heat capacities $C_p(T)$ using partition function derivatives.
 
@@ -547,6 +629,9 @@ Calculate specific heat capacities $C_p(T)$ using partition function derivatives
 **Legacy Alias**: `px.specific_heat`
 
 **Example**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.specific_heats(
@@ -561,14 +646,19 @@ px.specific_heats(
     tmax=5000,
 )
 ```
+````
 
 ---
 
 ## `px.cooling_functions`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.cooling_functions(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate cooling functions:
 
@@ -590,6 +680,9 @@ compute backend kwargs:
 
 **Example**
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.cooling_functions(
     database='ExoMol',
@@ -604,14 +697,19 @@ px.cooling_functions(
     device='CPU',
 )
 ```
+````
 
 ---
 
 ## `px.lifetimes`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.lifetimes(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate radiative lifetimes:
 $$\tau_i = 1 / \sum_f A_{fi}$$
@@ -639,6 +737,9 @@ $$\tau_i = 1 / \sum_f A_{fi}$$
 
 **Example**
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.lifetimes(
     database='ExoMol',
@@ -651,14 +752,19 @@ px.lifetimes(
     compress=False,
 )
 ```
+````
 
 ---
 
 ## `px.oscillator_strengths`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.oscillator_strengths(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate oscillator strengths: weighted $gf = g_{\text{tot}}' A_{fi} / (c \tilde{\nu}_{fi})^2$ or
 unweighted $f$-values.
@@ -692,6 +798,9 @@ unweighted $f$-values.
 
 **Example**
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.oscillator_strengths(
     database='ExoMol',
@@ -709,14 +818,19 @@ px.oscillator_strengths(
     limit_yaxis=1e-30,
 )
 ```
+````
 
 ---
 
 ## `px.stick_spectra`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.stick_spectra(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate LTE or Non-LTE stick spectra (absorption or emission).
 
@@ -773,19 +887,22 @@ Calculate LTE or Non-LTE stick spectra (absorption or emission).
 | `plot_unit` | `str` | `'cm-1'` | `'cm-1'`, `'um'`, or `'nm'` |
 | `limit_yaxis` | `float` | `1e-30` | Lower limit for y-axis (cm/molecule) |
 
-***Note***
-
+```{note}
 `wn_wl` and `wn_wl_unit` define the calculation range, saved file name, and the
 first column of the saved `.stick` file. \
 Use `wn_wl='WN', wn_wl_unit='cm-1'`
 to save wavenumber, or `wn_wl='WL', wn_wl_unit='nm'/'um'` to save wavelength. \
 `plot_wn_wl` and `plot_unit` only control the plot x-axis.
+```
 
 ### Quantum Number Filter (`qns_filter`)
 
 The `qns_filter` parameter accepts a dictionary where keys are quantum number
 labels and values are lists of accepted value patterns.  Use an empty list
 `[]` to accept all values for that label.
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 qns_filter={
@@ -794,8 +911,12 @@ qns_filter={
     'ElecState': [],              # Accept all electronic states
 }
 ```
+````
 
 **Example**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.stick_spectra(
@@ -816,6 +937,7 @@ px.stick_spectra(
     device='CPU',
 )
 ```
+````
 
 ---
 
@@ -830,9 +952,13 @@ transition chunks. With no cutoff, they use full-profile normalization.
 Gaussian bin integrals retain their existing full-profile normalization.
 
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.cross_sections(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate LTE or Non-LTE cross sections with a choice of line profiles.
 
@@ -865,8 +991,7 @@ All parameters from [`px.stick_spectra`](#pxstick_spectra), plus:
 | `plot_unit` | `str` | `'cm-1'` | `'cm-1'`, `'um'`, or `'nm'` |
 | `limit_yaxis` | `float` | `1e-30` | Lower limit for y-axis (cm$^2$/molecule) |
 
-***Note***
-
+```{note}
 The cross-section grid is built in the selected `wn_wl_unit`. \
 For example,
 with `wn_wl='WL', wn_wl_unit='nm'`, `min_range`, `max_range`, `bin_size`, the
@@ -876,6 +1001,7 @@ saved file name, the first column of the saved `.xsec` file, and
 The plot axis can be changed independently with `plot_wn_wl` and `plot_unit`.
 Line-profile widths and `cutoff` remain in cm⁻¹. No manual coordinate
 conversion is needed for `output='memory'`.
+```
 
 
 ### Available Line Profiles
@@ -918,19 +1044,30 @@ For HITRAN and HITEMP, `Default` uses air broadening (`gamma_air`), consistent w
 
 For standard HITRAN air-broadened calculations, use:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 broadeners=['Air'],
 ratios=[1.0],
 ```
+````
 
 To mix air and self broadening, use for example:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 broadeners=['Air', 'Self'],
 ratios=[0.7, 0.3],
 ```
+````
 
 To replace database broadening parameters with fixed reference coefficients:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 broadeners=['H2', 'He'],
@@ -940,6 +1077,7 @@ n_broadening=[0.60, 0.30],
 profile='SciPyVoigt',
 gamma_hwhm=None,
 ```
+````
 
 All four broadening lists correspond by position. For a single broadener,
 `gamma_broadening` and `n_broadening` may also be scalars. The custom values
@@ -949,6 +1087,9 @@ HITEMP.
 **Legacy Alias**: `px.cross_section`
 
 **Example**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.cross_sections(
@@ -980,14 +1121,19 @@ px.cross_sections(
     plot_method='log',
 )
 ```
+````
 
 ---
 
 ## `px.stick_spectra_cross_section`
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.stick_spectra_cross_section(inp_filepath=None, **kwargs)
 ```
+````
 
 Calculate LTE or Non-LTE stick spectra and cross sections simultaneously.
 
@@ -1000,6 +1146,9 @@ The same `wn_wl`/`wn_wl_unit` selection is used for both saved outputs:
 for `WL`. Cross-section `bin_size` follows the same unit.
 
 **Example**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.stick_spectra_cross_section(
@@ -1027,3 +1176,4 @@ px.stick_spectra_cross_section(
     plot=True,
 )
 ```
+````

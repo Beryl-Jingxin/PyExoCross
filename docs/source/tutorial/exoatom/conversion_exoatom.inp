@@ -1,0 +1,48 @@
+# Data source #
+Database                                ExoAtom
+Atom                                    Ar
+Dataset                                 NIST
+SpeciesID                               666
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/ExoAtom/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/Ar_NIST_to_HITRAN.log
+
+
+# Functions #
+Conversion                              1
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        0
+Lifetimes                               0
+OscillatorStrengths                     0
+StickSpectra                            0
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               1
+NCPUfiles                               1
+ChunkSize                               10000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Quantum numbers for conversion, stick spectra, and cross sections#
+QNslabel                                configuration     Multiple     parity
+QNsformat                               %20s              %10s         %1s  
+
+
+# Conversion #
+ConversionFormat                        HITRAN     
+ConversionFrequncyRange                 0         115400          # Wavenumber in unit of cm-1      
+GlobalQNLabel                           configuration     
+GlobalQNFormat                          %20s               
+LocalQNLabel                            J       Multiple    parity
+LocalQNFormat                           %5.1f   %10s        %1s
+ConvUncFilter(Y/N)                      N          0.01           # If Y, default value 0.01 cm-1
+ConvThreshold(Y/N)                      N          1e-30          # If Y, default value 1e-30 cm/molecule

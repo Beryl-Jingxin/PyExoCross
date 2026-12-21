@@ -1,18 +1,28 @@
 # Database Downloading
 
+Use the [CLI to API parameter mapping](python_api/inp_mapping.md) to look up equivalent input-file keywords and Python arguments.
+
 PyExoCross provides a built-in Python API for downloading molecular and atomic data from external databases, including **ExoMol**, **ExoAtom**, **ExoMolHR**, and **HITRAN**.
 
 ---
 
+```{important}
+Choose the database before setting species identifiers. ExoAtom uses atomic species and data sources, while ExoMol molecular requests use molecule and isotopologue names.
+```
+
 ## Python API Usage
 
 All database downloads are handled through the main function `pyexocross.download()`.
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
 
 px.download(database, file_path=None, **kwargs)
 ```
+````
 
 ### Common Parameters
 
@@ -23,6 +33,7 @@ px.download(database, file_path=None, **kwargs)
 | `species_info` | `dict` | Yes | Molecule/isotopologue or atom configuration dict |
 | `download` | `bool` | yes | If `True` (default), download the files. If `False`, only generate the URL list file. |
 | `wn_range` | `list` | Optional | Filter transitions by wavenumber range (cm⁻¹). |
+| `wl_range` | `list` | Optional | Filter transitions by wavelength range (nm) only for ExoMolHR. |
 | `T` | `int` | Optional | Temperature in Kelvin. |
 | `threshold` | `float` | Optional | Minimum line intensity threshold in cm/molecule. |
 | `dataset` | `str` | Optional | The dataset to use. Can be either `'NIST'` or `'Kurucz'`. |
@@ -34,6 +45,7 @@ The dictionary structure for `species_info` allows you to customize the files to
 *   **`wn_range`** (list of two floats: `[wn_min, wn_max]`): Filter transition files by wavenumber range (in cm⁻¹). 
     *   *ExoMol*: Used to download only the segmented transition files (`.trans.bz2`) that fall completely within the requested range.
     *   *HITRAN* / *ExoMolHR*: Used to query and download the line transitions matching this specific range.
+*   **`wl_range`** (list of two floats): Query ExoMolHR by wavelength range (nm).
 *   **`T`** or **`temperature`** (int): Temperature (in Kelvin) for fetching temperature-dependent high-resolution datasets.
     *   *ExoMolHR*: Required for online query-based CSV download.
 *   **`threshold`** or **`Smin`** (float): The minimum line intensity threshold (in cm/molecule).
@@ -44,7 +56,7 @@ The dictionary structure for `species_info` allows you to customize the files to
 | Database | Required Parameters | Optional Parameters |
 | :--- | :--- | :--- |
 | `'ExoMol'` | `database`, `file_path`, `species_info`, `download` | `wn_range` |
-| `'ExoMolHR'` | `database`, `file_path`, `species_info`, `download` | `T`, `threshold`, `wn_range` |
+| `'ExoMolHR'` | `database`, `file_path`, `species_info`, `download` | `T`, `threshold`, `wn_range` or `wl_range` |
 | `'ExoAtom'`| `database`, `file_path`, `species_info`, `download` | `dataset` |
 | `'HITRAN'` | `database`, `file_path`, `species_info`, `download` | `wn_range` |
 
@@ -52,51 +64,35 @@ The dictionary structure for `species_info` allows you to customize the files to
 
 ## 1. ExoMol Database (`database='ExoMol'`)
 
-Downloads line lists, states, transition files, and partition functions from the [ExoMol database](www.exomol.com).
+Downloads line lists, states, transition files, and partition functions from the [ExoMol database](https://www.exomol.com/).
 
 ### Example
 
-```python
-px.download(
-    database='ExoMol',
-    file_path='/path/to/ExoMol/',
-    species_info={
-        'MgH': {
-            '24Mg-1H': {'wn_range': None},
-            '25Mg-1H': {'wn_range': None},
-        },
-        'H2O': {
-            '1H2-16O': {'wn_range': [41000, 41200]},
-        },
-    },
-    download=True,
-)
+````{container} px-python
+**API - .py / .ipynb**
+
+{download}`download_exomol.ipynb <tutorial/exomol/download_exomol.ipynb>`
+
+```{notebook-cell} tutorial/exomol/download_exomol.ipynb
 ```
+````
 
 ---
 
 ## 2. ExoMolHR Database (`database='ExoMolHR'`)
 
-Downloads high-resolution line lists and partition functions. It queries the server for a dynamically calculated CSV file based on your specified temperature (`T`), wavenumber range (`wn_range`), and intensity threshold (`threshold`).
+Downloads high-resolution line lists and partition functions. For an online CSV query, specify a temperature (`T`), intensity threshold (`threshold`), and exactly one spectral range in the isotopologue configuration. Use `wn_range=[min, max]` in cm⁻¹ or `wl_range=[min, max]` in nm.
 
 ### Example
 
-```python
-px.download(
-    database='ExoMolHR',
-    file_path='/path/to/ExoMolHR/',
-    species_info={
-        'MgH': {
-            '24Mg-1H': {'T': 1000, 'wn_range': [0, 500], 'threshold': 1e-30},
-            '25Mg-1H': None,
-        },
-        'AlH': {
-            '27Al-1H': {'T': 500, 'wn_range': [0, 500], 'threshold': 1e-30}
-        },
-    },
-    download=True,
-)
+````{container} px-python
+**API - .py / .ipynb**
+
+{download}`download_exomolhr.ipynb <tutorial/exomolhr/download_exomolhr.ipynb>`
+
+```{notebook-cell} tutorial/exomolhr/download_exomolhr.ipynb
 ```
+````
 
 ---
 
@@ -106,18 +102,14 @@ Downloads atomic transitions and energy levels from the NIST or Kurucz databases
 
 ### Example
 
-```python
-px.download(
-    database='ExoAtom',
-    file_path='/path/to/ExoAtom/',
-    species_info={
-        'He': {'dataset': 'NIST'},
-        'He_p': {'3He_p': {'dataset': 'NIST'}},
-        'Ar_p': {'dataset': 'Kurucz'},
-    },
-    download=True,
-)
+````{container} px-python
+**API - .py / .ipynb**
+
+{download}`download_exoatom.ipynb <tutorial/exoatom/download_exoatom.ipynb>`
+
+```{notebook-cell} tutorial/exoatom/download_exoatom.ipynb
 ```
+````
 
 ---
 
@@ -127,28 +119,23 @@ Downloads line-by-line spectroscopic data and partition functions directly from 
 
 ### Example
 
-```python
-px.download(
-    database='HITRAN',
-    file_path='/path/to/HITRAN/',
-    species_info={
-        'NO': {
-            '14N-16O': {'wn_range': [0, 100]},
-            '15N-16O': {'wn_range': [100, 150]},
-        },
-        'H2O': {
-            '1H2-16O': {'wn_range': [100, 110]},
-        },
-    },
-    download=True,
-)
+````{container} px-python
+**API - .py / .ipynb**
+
+{download}`download_hitran.ipynb <tutorial/hitran/download_hitran.ipynb>`
+
+```{notebook-cell} tutorial/hitran/download_hitran.ipynb
 ```
+````
 
 ---
 
 ## Generating URLs Only
 
 If you only want to generate the list of URLs to be downloaded later, set `download=False`:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.download(
@@ -158,5 +145,6 @@ px.download(
     download=False,
 )
 ```
+````
 
 This will save the URLs to `/path/to/ExoMol/url/exomol__urls.txt` and print them to the console.

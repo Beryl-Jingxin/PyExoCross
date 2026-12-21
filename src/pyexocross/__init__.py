@@ -81,7 +81,10 @@ from pyexocross.download import (
     get_hitran_targets,
 )
 
+from . import opacity
+
 __all__ = [
+    'opacity',
     # Run from .inp
     'run',
     'help',

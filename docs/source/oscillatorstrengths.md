@@ -20,9 +20,21 @@ HITRAN data: g', g", oscillator strength and wavenuber v.
 
 ``Y-axisLimitOscillatorStrength``: If you want set the lower limit of y-axis for plotting, please write here, otherwise, the default lower limit y-axis is 1e-30.
 
-*Example*
 
-```bash
+```{figure} images/previews/oscillatorstrengths.png
+:alt: Oscillator strengths of NO, MgH and AlH.
+
+Oscillator strengths of NO, MgH and AlH. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/oscillatorstrength__NO_MgH_AlH.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-oscillatorstrengths>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/oscillatorstrengths.md).
+
+### Example 1
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate oscillator strengths #
 gf/f                                    gf
 PlotOscillatorStrength(Y/N)             Y         
@@ -30,8 +42,12 @@ PlotOscillatorStrengthMethod            log                       # Plot in line
 PlotOscillatorStrengthWnWl              wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[um or nm])
 Y-axisLimitOscillatorStrength           1e-30                     # Default value is 1e-30
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate oscillator strengths #
 gf/f                                    f
 PlotOscillatorStrength(Y/N)             Y         
@@ -39,6 +55,7 @@ PlotOscillatorStrengthMethod            lin                       # Plot in line
 PlotOscillatorStrengthWnWl              wl         um             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[um or nm])
 Y-axisLimitOscillatorStrength           1e-30                     # Default value is 1e-30
 ```
+````
 
 
 The oscillator strengths equation is:
@@ -47,9 +64,12 @@ $$
     gf=\frac{g_\textrm{tot}' A_{fi}}{(c \tilde{v}_{fi})^2}.
 $$
 
-*Example*
+### Example: ExoMol
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                CO2
@@ -92,8 +112,12 @@ PlotOscillatorStrengthMethod            log                       # Plot in line
 PlotOscillatorStrengthWnWl              wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[um or nm])
 Y-axisLimitOscillatorStrength           1e-30                     # Default value is 1e-30
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                CO2
@@ -133,3 +157,4 @@ PlotOscillatorStrengthMethod            lin                       # Plot in line
 PlotOscillatorStrengthWnWl              wl         um             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[um or nm])
 Y-axisLimitOscillatorStrength           1e-30                     # Default value is 1e-30
 ```
+````

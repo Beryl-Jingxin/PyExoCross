@@ -2,23 +2,48 @@
 
 This page explains how to run ***PyExoCross*** in CPU mode or GPU mode, and which functions support GPU acceleration.
 
+See the {ref}`CLI to API parameter mapping <mapping-cpugpu>` for the corresponding Python keywords.
+
+```{figure} images/previews/cpugpu.png
+:alt: Measured CPU and GPU runtimes for individual line profiles in the published benchmark.
+
+Measured CPU and GPU runtimes for individual line profiles in the published benchmark. [Zhang et al. (2026)](https://doi.org/10.1093/rasti/rzag094) · {download}`Original PDF <images/profiles_runtime_cpu_gpu.pdf>`
+```
+
 ## CPU mode (Default)
 
 If you do not set GPU options, ***PyExoCross*** runs on CPU by default.
 
-```bash
+**Command line · input settings**
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Device                                  CPU                       # CPU(default) or GPU
 ```
+````
+
+**Python API · calculation options**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
 
-px.cross_sections(
-    ...,
+# Run the MgH notebook setup first.
+result = px.cross_sections(
+    data=data,
+    temperatures=[296],
+    pressures=[1.0],
+    min_range=0,
+    max_range=100,
     device='CPU',
-    ...,
+    output='memory',
 )
 ```
+````
 
 Use CPU mode when:
 - no GPU is available
@@ -31,25 +56,41 @@ Enable GPU mode with:
 - `device='GPU'`
 - optional `gpu_backend` selection
 
-```bash
+**Command line · input settings**
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Device                                  GPU                       # CPU(default) or GPU
 GPUBackend                              AUTO                      # AUTO(default), CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (used only when Device=GPU)
 GPUBatchLines                           8192                      # GPU line-batch size (only used when Device=GPU)
 GPUBatchGrid                            256                       # GPU grid-batch size (only used when Device=GPU)
 ```
+````
+
+**Python API · calculation options**
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
 
-px.cross_sections(
-    ...,
-    device='GPU',
+# Run the MgH notebook setup first.
+result = px.cross_sections(
+    **dict(COMMON, device='GPU'),
+    temperatures=[296],
+    pressures=[1.0],
+    min_range=0,
+    max_range=100,
     gpu_backend='AUTO',
     gpu_batch_lines=8192,
     gpu_batch_grid=256,
-    ...,
+    output='memory',
 )
 ```
+````
 
 ## GPU backend options
 
@@ -61,9 +102,9 @@ px.cross_sections(
 | `CuPy-CUDA` | Force CuPy CUDA only | `CuPy-CUDA -> CPU` |
 | `MPS` | Force Apple Metal backend | `MPS -> CPU` |
 
-***Notes:***
-
-- If the requested backend is not available, ***PyExoCross*** falls back to CPU.
+```{note}
+If the requested backend is unavailable, PyExoCross falls back to CPU.
+```
 
 ## GPU batch sizes
 
@@ -73,8 +114,11 @@ px.cross_sections(
 The main temporary arrays have an approximate shape of
 `(gpu_batch_grid, gpu_batch_lines)`, so GPU memory use generally increases
 with the product of the two values. Larger batches may reduce launch overhead
-but require more GPU memory. If an out-of-memory error occurs, reduce one value
-at a time, for example by a factor of two.
+but require more GPU memory.
+
+```{warning}
+If a calculation runs out of GPU memory, reduce one batch dimension at a time and retry.
+```
 
 Both parameters may be any positive integer. They are data-batch dimensions,
 not CUDA thread-block dimensions, and therefore do not need to be powers of two

@@ -2,7 +2,7 @@
 
 `LTE/Non-LTE`: Choose `LTE` or `Non-LTE`. \
 If you choose `LTE`, please ignore `# Calculate non-LTE #` section. \
-If you choose `Non-LTE`, more details can be found from [**Non-LTE**](`https://pyexocross.readthedocs.io/en/latest/nonlte.html`).
+If you choose `Non-LTE`, more details can be found from [**Non-LTE**](nonlte.md).
 
 `Absorption/Emission`: Choose `Absorption` or `Emission`.
 
@@ -10,14 +10,14 @@ If you choose `Non-LTE`, more details can be found from [**Non-LTE**](`https://p
 
 `Range`: Give two values as the minimum and maximum of the wavenumber range in unit of cm⁻¹ or wavelength range in unit of μm or nm. Please use the same unit as `WnWlUnit`. Don't use `,` or `;` between these two numbers, just leave blank here. 
 
-***Note***
-
+```{note}
 `WnWlUnit` controls the calculation range, saved file name, and the first column in the saved `.stick` file. \
 If `WnWlUnit` is `wn cm-1`, the first column is wavenumber in cm⁻¹. \
 If `WnWlUnit` is `wl nm` or `wl um`, the first
 column is wavelength in that unit. \
 `PlotStickSpectraWnWl` only controls the
 x-axis used for plotting and does not change the saved `.stick` file.
+```
 
 The LTE intensity equation is:
 
@@ -55,7 +55,7 @@ the file `Tmax` and continues the calculation.
 
 ## Filters
 
-`UncFilter(Y/N)`, `Threshold(Y/N)`, and `QNsFilter(Y/N)` are filters, please see [**Filters**](`https://pyexocross.readthedocs.io/en/latest/filters.html`).
+`UncFilter(Y/N)`, `Threshold(Y/N)`, and `QNsFilter(Y/N)` are filters, please see [**Filters**](filters.md).
 
 For ExoMol, ExoMolHR, and ExoAtom input, QN labels and formats used by `QNsFilter(Y/N)` are derived from the metadata by default. The `QNslabel` and `QNsformat` rows in examples are optional overrides for custom or legacy files.
 
@@ -69,12 +69,24 @@ For ExoMol, ExoMolHR, and ExoAtom input, QN labels and formats used by `QNsFilte
 
 `Y-axisLimitStickSpectra`: If you need set the lower limit of y-axis for plotting, please write after `Y-axisLimitStickSpectra`, otherwise, the default lower limit y-axis is 1e-30 ($=10^{-30}$) in unit of cm/molecule.
 
-*Example*
+
+```{figure} images/previews/stickspectra.png
+:alt: MgH absorption line intensities at five temperatures.
+
+MgH absorption line intensities at five temperatures. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/MgH__stick__T10-5000__0-30000__ExoMol.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-stickspectra>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/stickspectra.md).
+
+### Example 1
 
 Save wavenumber in unit of cm⁻¹ in the file and 
 plot logarithm stick spectra in unit of cm/molecule and wavenumber in unit of cm⁻¹.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate stick spectra or cross sections #
 LTE/Non-LTE                             LTE                       # 'LTE' or 'Non-LTE'
 Temperatures                            300,3000                  # Temperatures in unit of K
@@ -92,11 +104,15 @@ PlotStickSpectraMethod                  log                       # Plot in line
 PlotStickSpectraWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
+````
 
 Save wavenumber in unit of cm⁻¹ in the file and 
 plot logarithm stick spectra in unit of cm/molecule and wavelength in unit of nm.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate stick spectra or cross sections #
 LTE/Non-LTE                             LTE                       # 'LTE' or 'Non-LTE'
 Temperatures                            1000:4000:1000            # Temperatures in unit of K
@@ -114,11 +130,15 @@ PlotStickSpectraMethod                  log                       # Plot in line
 PlotStickSpectraWnWl                    wl         nm             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
+````
 
 Save wavelength in unit of μm in the file and 
 plot linear stick spectra in unit of cm/molecule and wavelength in unit of nm.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate stick spectra or cross sections #
 LTE/Non-LTE                             LTE                       # 'LTE' or 'Non-LTE'
 Temperatures                            300                       # Temperatures in unit of K
@@ -136,10 +156,14 @@ PlotStickSpectraMethod                  lin                       # Plot in line
 PlotStickSpectraWnWl                    wl         nm             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
+````
 
-*Example*
+### Example: ExoMol
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                MgH
@@ -197,8 +221,12 @@ PlotStickSpectraMethod                  log                       # Plot in line
 PlotStickSpectraWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                NO
@@ -256,8 +284,12 @@ PlotStickSpectraMethod                  log                       # Plot in line
 PlotStickSpectraWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                NO
@@ -315,3 +347,4 @@ PlotStickSpectraMethod                  log                       # Plot in line
 PlotStickSpectraWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
+````

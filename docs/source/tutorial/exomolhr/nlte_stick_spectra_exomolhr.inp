@@ -1,0 +1,60 @@
+# Data source #
+Database                                ExoMolHR
+Molecule                                NO
+Isotopologue                            14N-16O
+SpeciesID                               81
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/ExoMolHR/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/NO_ExoMolHR_stick_nlte.log
+Verbose                                 True
+Cache                                   Parquet
+
+
+# Functions #
+Conversion                              0
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        0
+Lifetimes                               0
+OscillatorStrengths                     0
+StickSpectra                            1
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               4
+NCPUfiles                               1
+ChunkSize                               1000000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Calculate stick spectra or cross sections #
+LTE/Non-LTE                             Non-LTE                   # 'LTE' or 'Non-LTE'
+Temperatures                            296,1000                  # Temperature in unit of K
+WnWlUnit                                wn         cm-1           # Wavenumber (wn in unit of cm-1) or wavelength (wl in unit of um or nm)
+Range                                   24         53452          # Same unit as WnWlUnit
+Absorption/Emission                     Absorption                # 'Absorption' or 'Emission'
+UncFilter(Y/N)                          N          0.01           # If Y, default value 0.01 cm-1
+Threshold(Y/N)                          Y          1e-30          # If Y, default value 1e-30 cm/molecule
+QNsFilter(Y/N)                          N          
+
+
+# Calculate non-LTE #
+NLTEMethod                              T                         # 'T'(TvibTrot) or 'D'(Density) or 'P'(Population)
+Tvib                                    1000,2000
+Trot                                    296
+QNsVibLabel                             v,ElecState
+QNsRotLabel                             J,e/f            
+
+
+# Calculate stick spectra #
+PlotStickSpectra(Y/N)                   Y          
+PlotStickSpectraMethod                  log                       # Plot in linear (lin) or logarithm (log)
+PlotStickSpectraWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
+Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule

@@ -1,0 +1,45 @@
+# Data source #
+Database                                ExoMolHR
+Molecule                                NO
+Isotopologue                            14N-16O
+SpeciesID                               81
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/ExoMolHR/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/NO_ExoMolHR_to_HITRAN.log
+Verbose                                 True
+Cache                                   Parquet
+
+
+# Functions #
+Conversion                              1
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        0
+Lifetimes                               0
+OscillatorStrengths                     0
+StickSpectra                            0
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               4
+NCPUfiles                               1
+ChunkSize                               1000000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Conversion #
+ConversionFormat                        HITRAN     
+ConversionFrequncyRange                 24         53452          # Wavenumber in unit of cm-1      
+GlobalQNLabel                           ElecState      v       
+GlobalQNFormat                          %12s           %3d     
+LocalQNLabel                            J              e/f
+LocalQNFormat                           %7.1f          %1s
+ConvUncFilter(Y/N)                      N          0.01           # If Y, default value 0.01 cm-1
+ConvThreshold(Y/N)                      N          1e-30          # If Y, default value 1e-30 cm/molecule

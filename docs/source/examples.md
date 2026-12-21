@@ -1,4 +1,6 @@
-# Examples
+# Command-line input files
+
+Use the [CLI to API parameter mapping](python_api/inp_mapping.md) to look up equivalent input-file keywords and Python arguments.
 
 The examples of the whole input files for databases can be obtained from the `input` folder of *PyExoCross*'s ***GitHub*** : [https://github.com/Beryl-Jingxin/PyExoCross](https://github.com/Beryl-Jingxin/PyExoCross).
 
@@ -6,7 +8,10 @@ For ExoMol, ExoMolHR, and ExoAtom examples, `QNslabel` and `QNsformat` are optio
 
 ## Example for the ExoMol database
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                MgH
@@ -116,10 +121,14 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 ## Example for the ExoMolHR database
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMolHR
 Molecule                                NO
@@ -206,10 +215,14 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 ## Example for the ExoAtom database
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoAtom
 Atom                                    Li
@@ -309,11 +322,15 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 
 ## Example for the HITRAN and HITEMP databases
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                H2O
@@ -423,3 +440,4 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````

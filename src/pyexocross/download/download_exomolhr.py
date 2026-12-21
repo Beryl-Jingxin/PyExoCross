@@ -2,6 +2,8 @@
 
 import os
 import json
+import re
+from time import monotonic, sleep
 from urllib.parse import urlencode, urljoin, urlparse, parse_qsl, urlunparse
 
 import requests
@@ -44,25 +46,59 @@ def _online_csv_page_url(isotopologue, config):
     if not isinstance(config, dict):
         raise ValueError(f'ExoMolHR online query config for {isotopologue} must be a dict or None.')
     wn_range = config.get('wn_range')
+    wl_range = config.get('wl_range')
     temperature = config.get('T', config.get('temperature'))
     threshold = config.get('threshold', config.get('intensity_threshold', config.get('Smin')))
-    if wn_range is None or temperature is None or threshold is None:
+    if (wn_range is None) == (wl_range is None) or temperature is None or threshold is None:
         raise ValueError(
-            f'ExoMolHR online query for {isotopologue} requires T, wn_range, and threshold.'
+            f'ExoMolHR online query for {isotopologue} requires T, threshold, '
+            'and exactly one of wn_range (cm⁻¹) or wl_range (nm).'
         )
+    if wn_range is not None:
+        range_params = [('wnmin', wn_range[0]), ('wnmax', wn_range[1])]
+    else:
+        range_params = [('wlmin', wl_range[0]), ('wlmax', wl_range[1])]
     params = [
         ('iso', isotopologue),
-        ('numin', wn_range[0]),
-        ('numax', wn_range[1]),
+        *range_params,
         ('T', temperature),
         ('Smin', threshold),
     ]
     return EXOMOLHR_GET_DATA_URL + '?' + urlencode(params)
 
 
+def _waitForOnlineResult(response, deadline):
+    status_url = re.search(r'\bvar\s+statusUrl\s*=\s*["\']([^"\']+)["\']', response.text)
+    if status_url is None:
+        return response
+    result_url = re.search(r'\bvar\s+resultUrl\s*=\s*["\']([^"\']+)["\']', response.text)
+    if result_url is None:
+        raise ValueError(f'ExoMolHR calculation page is missing its result URL: {response.url}')
+
+    status_url = urljoin(response.url, status_url[1])
+    result_url = urljoin(response.url, result_url[1])
+    while (remaining := deadline - monotonic()) > 0:
+        status_response = requests.get(status_url, timeout=remaining)
+        status_response.raise_for_status()
+        data = status_response.json()
+        if data['status'] == 'done':
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                break
+            result = requests.get(result_url, timeout=remaining)
+            result.raise_for_status()
+            return result
+        if data['status'] == 'error':
+            raise ValueError(f"ExoMolHR calculation failed: {data.get('error', status_url)}")
+        sleep(min(1.5, max(0, deadline - monotonic())))
+    raise TimeoutError(f'Timed out waiting for ExoMolHR calculation: {status_url}')
+
+
 def _resolve_online_csv_download_url(page_url, timeout=60):
+    deadline = monotonic() + timeout
     response = requests.get(page_url, timeout=timeout)
     response.raise_for_status()
+    response = _waitForOnlineResult(response, deadline)
 
     content_type = response.headers.get('content-type', '').lower()
     content_disposition = response.headers.get('content-disposition', '').lower()
@@ -113,6 +149,11 @@ def _resolve_online_csv_download_url(page_url, timeout=60):
 
 def _online_csv_filename(molecule, isotopologue, config):
     wn_range = config.get('wn_range')
+    if wn_range is not None:
+        range_text = f'{wn_range[0]}-{wn_range[1]}'
+    else:
+        wl_min, wl_max = config['wl_range']
+        range_text = f'{wl_min}-{wl_max}nm'
     temperature = config.get('T', config.get('temperature'))
     threshold = config.get('threshold', config.get('intensity_threshold', config.get('Smin')))
     threshold_text = f'{threshold:g}' if isinstance(threshold, float) else str(threshold)
@@ -120,7 +161,7 @@ def _online_csv_filename(molecule, isotopologue, config):
     return (
         f'{molecule}__{isotopologue}'
         f'__T{temperature}'
-        f'__{wn_range[0]}-{wn_range[1]}'
+        f'__{range_text}'
         f'__Smin{threshold_text}.csv'
     )
 

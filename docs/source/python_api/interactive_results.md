@@ -18,6 +18,9 @@ All calculation functions support the same three modes:
 Use `memory` while changing parameters and comparing results interactively.
 Use `both` when the same run should also create permanent files.
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 result = px.cross_sections(
     data=data,
@@ -27,17 +30,21 @@ result = px.cross_sections(
     log='none',
 )
 ```
+````
 
-***Important***
-
+```{important}
 `px.conversion()` is a format transformation. It supports `output='files'`
 only and returns `None`.
+```
 
 
 ## 2. Load once, calculate many times
 
 `px.load()` returns a reusable `LoadedData` object. It does not return a
 calculation `Result`.
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -66,6 +73,7 @@ result = px.cross_sections(
     log='none',
 )
 ```
+````
 
 The calculation range must remain inside the range loaded by `px.load()`.
 Lifetimes, cooling functions, and oscillator strengths automatically load all
@@ -78,10 +86,14 @@ provide `database`, species information, and `read_path` to the calculation.
 
 Type `result.` and press Tab in IPython or Spyder, or run:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 result.help()
 result.summary()
 ```
+````
 
 The public fields are:
 
@@ -104,6 +116,9 @@ Normally, use `select()` instead of reading `result.data` directly.
 Partition functions, specific heats, cooling functions, lifetimes, and
 oscillator strengths produce one table. Select it without conditions:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 result = px.partition_functions(
     data=data,
@@ -117,8 +132,12 @@ table = result.select()
 print(table.head())
 print(result.coords['temperature'][:5])
 ```
+````
 
 The same access pattern applies to:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 specific = px.specific_heats(
@@ -137,10 +156,14 @@ oscillator = px.oscillator_strengths(
     data=data, gf_or_f='f', output='memory', log='none'
 ).select()
 ```
+````
 
 ### 4.2 Stick spectra
 
 Stick spectra depend on temperature but not pressure:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result = px.stick_spectra(
@@ -153,10 +176,14 @@ result = px.stick_spectra(
 stick_300 = result.select(T=300)
 stick_1000 = result.select(T=1000)
 ```
+````
 
 ### 4.3 Cross sections
 
 Cross sections are selected by temperature and pressure:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result = px.cross_sections(
@@ -169,9 +196,13 @@ result = px.cross_sections(
 
 xsec = result.select(T=300, P=1.0)
 ```
+````
 
 The calculation range, grid spacing, and returned coordinate use the unit
 selected by `wn_wl` and `wn_wl_unit`. For example:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result = px.cross_sections(
@@ -191,6 +222,7 @@ wavelength_nm = result.coords['wavelength']   # 2470, 2471, ..., 2481
 xsec = result.select(T=300, P=1.0)
 print(result.units['wavelength'])             # nm
 ```
+````
 
 No manual conversion from wavenumber is needed. PyExoCross still evaluates
 line profiles internally in cm⁻¹; line-profile widths and `cutoff` remain in
@@ -200,15 +232,22 @@ cm⁻¹.
 If a selection matches more than one result, PyExoCross asks for more
 conditions. Use `squeeze=False` when all matches are wanted:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 all_pressures_at_300 = result.select(T=300, squeeze=False)
 ```
+````
 
 This returns a mapping from `Condition` to calculated data.
 
 ### 4.4 Combined stick spectra and cross sections
 
 A combined calculation contains two products. Always specify `product`:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result = px.stick_spectra_cross_section(
@@ -222,10 +261,14 @@ result = px.stick_spectra_cross_section(
 stick = result.select(T=300, product='stick_spectra')
 xsec = result.select(T=300, P=1.0, product='cross_section')
 ```
+````
 
 Stick spectra do not use pressure. Their condition therefore has `P=None`.
 
 Combined units are also separated by product:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result.units['stick_spectra']
@@ -234,10 +277,14 @@ result.units['stick_spectra']
 result.units['cross_section']
 # {'wavenumber': 'cm-1', 'data': 'cm2/molecule'}
 ```
+````
 
 ### 4.5 Non-LTE results
 
 For the two-temperature method, select with `Tvib` and `Trot`:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result = px.stick_spectra(
@@ -253,6 +300,7 @@ result = px.stick_spectra(
 
 stick = result.select(Tvib=3000, Trot=296)
 ```
+````
 
 For combined Non-LTE output, add `product='stick_spectra'` or
 `product='cross_section'`.
@@ -261,19 +309,27 @@ For combined Non-LTE output, add `product='stick_spectra'` or
 
 For a cross section with one shared grid:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 grid = result.coords['wavenumber']
 unit = result.units['wavenumber']
 data_unit = result.units['data']
 ```
+````
 
 When conditions use different grids, the coordinate value is a mapping from
 `Condition` to arrays. Inspect it with:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 print(result.coords)
 print(result.conditions)
 ```
+````
 
 Use the condition matching the data selected from `result.select()`.
 
@@ -284,22 +340,30 @@ active calculation mode. For example, a partition-function result does not
 show pressure, profile, or broadening settings. LTE results do not show unused
 Non-LTE parameters.
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 print(result.params)                 # Readable complete list
 profile = result.params['profile']   # One parameter
 params = result.params.to_dict()     # Ordinary dictionary
 ```
+````
 
 Values are resolved values used internally. For example, `Gaussian` may be
 shown as `GAUSSIAN`.
 
 ## 7. Timing
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 print(result.timing)
 calculate_wall = result.timing['calculate']['system']
 save_wall = result.timing['save']['system']
 ```
+````
 
 | Timing key | Included work |
 |---|---|
@@ -312,7 +376,11 @@ save_wall = result.timing['save']['system']
 When preloaded `data` is reused, `load` may be zero because loading happened in
 the earlier `px.load()` call.
 
+(result-help)=
 ## 8. Help and discovery
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.help()                         # Overview
@@ -322,13 +390,18 @@ px.help('result')                 # Result fields and selection
 result.help()                     # Examples for this result
 help(px.cross_sections)           # Python built-in help
 ```
+````
 
 In IPython and Jupyter, these are also available:
 
-```python
+````{container} px-python
+**API - .py / .ipynb**
+
+```text
 px.cross_sections?
 px.cross_sections??
 ```
+````
 
 ## 9. Logging and terminal output
 
@@ -344,6 +417,9 @@ Logging and terminal output are independent of `output`:
 
 A quiet interactive calculation is therefore:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 result = px.cross_sections(
     data=data,
@@ -354,6 +430,7 @@ result = px.cross_sections(
     verbose=False,
 )
 ```
+````
 
 ## 10. Common mistakes
 

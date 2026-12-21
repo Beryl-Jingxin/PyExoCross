@@ -1,0 +1,40 @@
+# Data source #
+Database                                HITRAN
+Molecule                                NO
+Isotopologue                            14N-16O
+Dataset                                 NO-HITRAN
+SpeciesID                               81
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/HITRAN/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/NO_HITRAN_cf.log
+Verbose                                 True
+Cache                                   Parquet
+
+
+# Functions #
+Conversion                              0
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        1
+Lifetimes                               0
+OscillatorStrengths                     0
+StickSpectra                            0
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               4
+NCPUfiles                               1
+ChunkSize                               100000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Calculate partition functions, specific heats or cooling functions #
+Ntemp                                   1                         # The number of temperature steps
+Tmax                                    5000                      # Maximal temperature in K 

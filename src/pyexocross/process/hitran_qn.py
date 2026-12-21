@@ -296,8 +296,7 @@ def separate_QN_hitran(hitran_df,GlobalQNLabels,LocalQNupperLabels,LocalQNlowerL
     if 'Br' in LocalQNupperLabels:
         LQNu_df = LQNu_df.drop(columns=['Br'])    
     if 'Br' in LocalQNlowerLabels:
-        # LQNl_df['Br'] = LQNl_df['Br'].map(lambda x: x[1]).replace(['Q','P','R','O','S'],[0,-1,1,-2,2])
-        br_char = LQNl_df['Br'].map(lambda x: x[1])
+        br_char = LQNl_df['Br'].str.strip().str[-1]
         br_map = {'Q': 0, 'P': -1, 'R': 1, 'O': -2, 'S': 2}
         LQNl_df['Br'] = pd.to_numeric(br_char.map(br_map), errors='coerce')
         LQNl_df['J'] = pd.to_numeric(LQNl_df['J'])

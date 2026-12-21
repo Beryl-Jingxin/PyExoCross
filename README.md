@@ -81,6 +81,40 @@ print(px.__version__)
 For detailed usage, see the Python API Reference in the documentation:
 [https://pyexocross.readthedocs.io/en/latest/python_api/index.html](https://pyexocross.readthedocs.io/en/latest/python_api/index.html)
 
+### Export a TauREx cross-section table
+
+Configure the HITRAN data root in [the CO₂ example](input/CO2_HITRAN_opacity.inp).
+The Python API can reuse the example's line-list, spectral, broadening and filter settings.
+
+```python
+import pyexocross as px
+
+grid = px.opacity.TPgrid(
+    temperatures={"start": 500, "stop": 1500, "count": 3},
+    pressures={"start": 1e-5, "stop": 1, "count": 4, "spacing": "log"},
+    pressure_unit="bar",
+)
+table = px.opacity.cross_section("input/CO2_HITRAN_opacity.inp", grid=grid)
+table.export("CO2.TauREx.h5")
+```
+
+Each axis can also take an explicit list of increasing nodes. For example,
+use temperatures `[500, 850, 1500]` K and pressures `[1e-5, 5e-4, 0.02, 1]` bar.
+The table contains every pressure–temperature combination. Use the same
+`qns_filter`, `unc_filter`, and `threshold` keywords as with `px.cross_sections`
+when supplying calculation options directly.
+
+```sh
+pyexocross -p input/CO2_HITRAN_opacity.inp
+```
+
+Set `OpacityOutput` to an HDF5 output path and enable `CrossSections 1`.
+Relative output paths resolve from the input file's directory. The CLI
+accepts comma-separated nodes or `linear/log START STOP COUNT` in the
+`Temperatures` and `Pressures` rows. The pressure row accepts an optional
+`bar` or `atm` suffix and defaults to bar for opacity tables.
+This export contains LTE molecular line absorption on a wavenumber grid.
+
 ## PyExoCross Python Program
 
 *PyExoCross* ***GitHub*** : [https://github.com/Beryl-Jingxin/PyExoCross](https://github.com/Beryl-Jingxin/PyExoCross)
@@ -208,14 +242,14 @@ All information can be written in the input file. Just change the information yo
 
 Jingxin Zhang, Jonathan Tennyson, Sergei N Yurchenko, 
 PyExoCross: a Python program for generating spectra and cross-sections from molecular line lists, 
-*RAS Techniques and Instruments*, Volume 3, Issue 1, January 2024, Pages 257–287, 
+*RAS Techniques and Instruments*, 2024, Volume 3, Issue 1, Pages 257–287, 
 https://doi.org/10.1093/rasti/rzae016
 
 **PyExoCross 2.0 (2026)**
 
 Jingxin Zhang, Sergei N Yurchenko, Jonathan Tennyson, 
 PyExoCross 2.0: A Python Framework for LTE and non-LTE Spectra, Cross Sections, and Spectroscopic Post-processing of Atomic and Molecular Line Lists, 
-*RAS Techniques and Instruments*, 2026, rzag094, 
+*RAS Techniques and Instruments*, 2026, Volume 5, rzag094, 
 https://doi.org/10.1093/rasti/rzag094
 
 

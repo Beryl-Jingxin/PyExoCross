@@ -4,7 +4,7 @@ If you want to calculate stick spectra and cross sections simultaneously, you ca
 
 ## Parameters
 
-This calculation combines all parameters from both stick spectra and cross section calculations. For detailed descriptions of each parameter, please refer to [**Stick spectra**](`https://pyexocross.readthedocs.io/en/latest/stickspectra.html`) and [**Cross sections**](`https://pyexocross.readthedocs.io/en/latest/crosssections.html`).
+This calculation combines all parameters from both stick spectra and cross section calculations. For detailed descriptions of each parameter, please refer to [**Stick spectra**](stickspectra.md) and [**Cross sections**](crosssections.md).
 
 For ExoMol, ExoMolHR, and ExoAtom input, QN labels and formats are derived from the metadata by default. The `QNslabel` and `QNsformat` rows in examples are optional overrides for custom or legacy files.
 
@@ -20,7 +20,7 @@ calculated from the available states without rounding or interpolation. If the
 temperature is outside the file range, PyExoCross reports the file `Tmax` and
 continues the calculation.
 
-***Note***
+```{note}
 In combined stick-spectra and cross-section runs, `WnWlUnit` is shared by both outputs. \
 With `wn cm-1`, the first column of both saved files is wavenumber in cm⁻¹. \
 With `wl nm` or `wl um`, the first column of both saved files is wavelength in that unit. \
@@ -28,10 +28,17 @@ Cross-section `BinSize` uses the same unit as
 `WnWlUnit`. \
 The plotting options (`PlotStickSpectraWnWl` and
 `PlotCrossSectionWnWl`) only control plot x-axes.
+```
+
+
+See the {ref}`CLI to API parameter mapping <mapping-crosssections>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/stickspectracrosssection.md).
 
 ### Example Configuration
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                MgH
@@ -107,3 +114,4 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````

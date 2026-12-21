@@ -1,9 +1,8 @@
 # Lifetimes
 
-Please provide the line list files.
+Radiative lifetimes describe how long an excited state survives spontaneous emission.
 
-If you want to save compressed .states.bz2 file, please wirte ``Y`` after ``Compress(Y/N)``,
-otherwise, if you write ``N``, the uncompressed .states file will be saved.
+Set `Compress(Y/N)` to `Y` to write a compressed `.states.bz2` file or to `N` for a plain `.states` file.
 
 The lifetimes equation is:
 
@@ -11,9 +10,21 @@ $$
     \tau_i = \frac{1}{{\textstyle \sum_{f} A_{fi}}}. 
 $$
 
-*Example*
 
-```bash
+```{figure} images/previews/lifetimes.png
+:alt: Radiative lifetimes of NO, MgH and AlH as a function of state energy.
+
+Radiative lifetimes of NO, MgH and AlH as a function of state energy. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/lifetime__NO_MgH_AlH.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-lifetimes>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/lifetimes.md).
+
+## Example: ExoMol
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                MgH
@@ -48,9 +59,10 @@ ChunkSize                               1000000
 # Calculate lifetimes #
 Compress(Y/N)                           Y                         # If Y, save as .states.bz2 file; otherwise, save as .states file
 ```
+````
 
-***Note***
-
+```{note}
 If the line lists data is not in the ExoMol format, please convert your
 data format into the ExoMol format at first and then compute lifetime with *PyExoCross*. \
-So please read [**Conversion**](`https://pyexocross.readthedocs.io/en/latest/conversion.html`) and write ``1`` after ``Conversion``, ``2`` after ``ConversionFormat`` and fill ``Conversion`` section.
+So please read [**Conversion**](conversion.md) and write ``1`` after ``Conversion``, ``2`` after ``ConversionFormat`` and fill ``Conversion`` section.
+```

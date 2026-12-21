@@ -1,9 +1,14 @@
-# Examples
+# Python recipes by database
+
+Use the [CLI to API parameter mapping](inp_mapping.md) to look up equivalent input-file keywords and Python arguments.
 
 This page contains complete, ready-to-run examples for every supported
 database and function.  Replace the paths with your own data locations.
 
 ## CPU / GPU kwargs you can reuse
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 # CPU (default)
@@ -57,8 +62,12 @@ COMPUTE_GPU_MPS = dict(
     gpu_batch_grid=256,
 )
 ```
+````
 
 Use `COMPUTE_GPU_AUTO` with GPU-enabled functions:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.cooling_functions(..., **COMPUTE_GPU_AUTO)
@@ -66,12 +75,16 @@ px.stick_spectra(..., **COMPUTE_GPU_AUTO)
 px.cross_sections(..., **COMPUTE_GPU_AUTO)
 px.stick_spectra_cross_section(..., **COMPUTE_GPU_AUTO)
 ```
+````
 
 ---
 
 ## ExoMol Examples
 
 ### Download ExoMol Data
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.download(
@@ -89,8 +102,13 @@ px.download(
     download=True,
 )
 ```
+````
 
+(convert-exomol-example)=
 ### Conversion (ExoMol -> HITRAN)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -118,8 +136,12 @@ px.conversion(
     local_qn_format_list=['%5.1f', '%2s']
 )
 ```
+````
 
 ### Partition Functions
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -136,8 +158,12 @@ px.partition_functions(
     tmax=5000
 )
 ```
+````
 
 ### Specific Heats
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -154,8 +180,12 @@ px.specific_heats(
     tmax=5000
 )
 ```
+````
 
 ### Cooling Functions
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -175,8 +205,12 @@ px.cooling_functions(
     tmax=5000
 )
 ```
+````
 
 ### Lifetimes
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -195,8 +229,12 @@ px.lifetimes(
     compress=False
 )
 ```
+````
 
 ### Oscillator Strengths
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -220,8 +258,12 @@ px.oscillator_strengths(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -250,8 +292,12 @@ px.stick_spectra(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (Non-LTE, Treanor Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -287,8 +333,12 @@ px.stick_spectra(
     }
 )
 ```
+````
 
 ### Cross Sections (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -325,8 +375,12 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Cross Sections (Non-LTE, Treanor Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -367,12 +421,18 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ---
 
 ## ExoMolHR Examples
 
 ### Download ExoMolHR Data
+
+The online queries below use `wn_range` in cm⁻¹. To query by wavelength, replace `wn_range` with `wl_range` in nm in the isotopologue configuration.
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.download(
@@ -384,14 +444,18 @@ px.download(
             '25Mg-1H': None,
         },
         'AlH': {
-            '27Al-1H': {'T': 500, 'wn_range': [0, 500], 'threshold': 1e-30}
+            '27Al-1H': {'T': 500, 'wl_range': [500, 5000], 'threshold': 1e-30}
         },
     },
     download=True,
 )
 ```
+````
 
 ### Conversion (ExoMolHR -> HITRAN)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -418,8 +482,12 @@ px.conversion(
     local_qn_format_list=['%7.1f', '%1s']
 )
 ```
+````
 
 ### Stick Spectra (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -447,8 +515,12 @@ px.stick_spectra(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (Non-LTE, Treanor Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -482,8 +554,12 @@ px.stick_spectra(
     }
 )
 ```
+````
 
 ### Cross Sections (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -521,8 +597,12 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Cross Sections (Non-LTE, Treanor Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -564,12 +644,16 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ---
 
 ## ExoAtom Examples
 
 ### Download ExoAtom Data
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.download(
@@ -583,8 +667,12 @@ px.download(
     download=True,
 )
 ```
+````
 
 ### Conversion (ExoAtom -> HITRAN)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -611,8 +699,12 @@ px.conversion(
     local_qn_format_list=['%5.1f', '%10s', '%1s']
 )
 ```
+````
 
 ### Partition Functions
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -628,8 +720,12 @@ px.partition_functions(
     tmax=6000
 )
 ```
+````
 
 ### Specific Heats
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -645,8 +741,12 @@ px.specific_heats(
     tmax=6000
 )
 ```
+````
 
 ### Cooling Functions
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -665,8 +765,12 @@ px.cooling_functions(
     tmax=6000
 )
 ```
+````
 
 ### Lifetimes
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -684,8 +788,12 @@ px.lifetimes(
     compress=False
 )
 ```
+````
 
 ### Oscillator Strengths
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -708,8 +816,12 @@ px.oscillator_strengths(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -742,8 +854,12 @@ px.stick_spectra(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (Non-LTE, Population Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -778,8 +894,12 @@ px.stick_spectra(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Cross Sections (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -815,8 +935,12 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Cross Sections (Non-LTE, Treanor Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -856,8 +980,12 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Cross Sections (Non-LTE, Population Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -890,12 +1018,16 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ---
 
 ## HITRAN Examples
 
 ### Download HITRAN Data
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.download(
@@ -913,8 +1045,12 @@ px.download(
     download=True,
 )
 ```
+````
 
 ### Conversion (HITRAN -> ExoMol)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -942,8 +1078,12 @@ px.conversion(
     local_qn_format_list=['%2s', '%1s', '%5s']
 )
 ```
+````
 
 ### Partition Functions
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -962,8 +1102,12 @@ px.partition_functions(
     tmax=5000
 )
 ```
+````
 
 ### Specific Heats
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -982,8 +1126,12 @@ px.specific_heats(
     tmax=5000
 )
 ```
+````
 
 ### Cooling Functions
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1005,8 +1153,12 @@ px.cooling_functions(
     logs_path='/Users/beryl/Academic/UCL/PhD/Data/pyexocross/log/test_api_hitran.log'  # Use log='none' to disable file logging
 )
 ```
+````
 
 ### Lifetimes
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1028,8 +1180,12 @@ px.lifetimes(
     compress=False
 )
 ```
+````
 
 ### Oscillator Strengths
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1052,8 +1208,12 @@ px.oscillator_strengths(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (LTE)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1083,8 +1243,12 @@ px.stick_spectra(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Stick Spectra (Non-LTE, Treanor Method)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1120,8 +1284,12 @@ px.stick_spectra(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ### Cross Sections (with Air Broadening)
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1157,12 +1325,16 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ---
 
 ## Batch Processing Example
 
 Run multiple species or temperatures in a loop:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -1229,3 +1401,4 @@ for species in species_list:
         cutoff=25.0,            
     )
 ```
+````

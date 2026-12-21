@@ -1,0 +1,51 @@
+# Data source #
+Database                                HITRAN
+Molecule                                NO
+Isotopologue                            14N-16O
+Dataset                                 NO-HITRAN
+SpeciesID                               81
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/HITRAN/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/NO_HITRAN_to_ExoMol.log
+Verbose                                 True
+Cache                                   Parquet
+
+
+# Functions #
+Conversion                              1
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        0
+Lifetimes                               0
+OscillatorStrengths                     0
+StickSpectra                            0
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               4
+NCPUfiles                               1
+ChunkSize                               100000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Quantum numbers for conversion, stick spectra and cross sections #
+QNslabel                                J       X     Omega   v1      Sym    F
+QNsformat                               %5.1f   %2s   %3s     %2d     %1s    %5s
+
+
+# Conversion #  
+ConversionFormat                        ExoMol  
+ConversionFrequncyRange                 0          63000          # Wavenumber in unit of cm-1   
+GlobalQNLabel                           X       Omega    v1                
+GlobalQNFormat                          %2s     %3s      %2d               
+LocalQNLabel                            Br       Sym     F         
+LocalQNFormat                           %2s      %1s     %5s       
+ConvUncFilter(Y/N)                      N          0.005          # If Y, default value 0.01 cm-1
+ConvThreshold(Y/N)                      N          1e-30          # If Y, default value 1e-30 cm/molecule 

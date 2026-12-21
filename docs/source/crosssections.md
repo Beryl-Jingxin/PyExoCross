@@ -2,7 +2,7 @@
 
 `LTE/Non-LTE`: Choose `LTE` or `Non-LTE`. \
 If you choose `LTE`, please ignore `# Calculate non-LTE #` section. \
-If you choose `Non-LTE`, more details can be found from [**Non-LTE**](`https://pyexocross.readthedocs.io/en/latest/nonlte.html`).
+If you choose `Non-LTE`, more details can be found from [**Non-LTE**](nonlte.md).
 
 `WnWlUnit`: Choose to provide the range of wavenumber `wn` in unit of `cm-1` (cm⁻¹), or wavelength in unit of `um` (μm) or `nm`.
 
@@ -14,14 +14,14 @@ If you choose `Non-LTE`, more details can be found from [**Non-LTE**](`https://p
 
 `Npoints/BinSize`: `Npoints` is the number of the points in grid. `BinSize` is the interval size of the grid; use the same unit as `WnWlUnit`.
 
-***Note***
-
+```{note}
 `WnWlUnit` controls the calculation range, saved file name, the cross-section grid unit, and the first column in the saved `.xsec` file. \
 If `WnWlUnit` is `wn cm-1`, the grid and first column are wavenumber in cm⁻¹. \
 If `WnWlUnit` is `wl nm` or `wl um`, the grid and first column are wavelength in that unit, and
 `BinSize` is also interpreted in that wavelength unit. \
 `PlotCrossSectionWnWl` only controls the x-axis used for plotting and does not change the saved
 `.xsec` file.
+```
 
 Line-profile widths and `Cutoff(Y/N)` are still specified in cm⁻¹ because the profiles are evaluated internally in wavenumber space, even when the user selects a wavelength grid for the saved output.
 
@@ -78,20 +78,32 @@ In `.inp` file, pressures can be provided as follows:
 | [1,10]                   | &#x274C; |                                     |
 | [1, 10]                  | &#x274C; |                                     |
 
-```bash  
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Temperatures                            300
 Pressure                                1      
 ```
+````
 
-```bash  
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Temperatures                            300,1000,2000,3000
 Pressure                                1,5.5         bar     
 ```
+````
 
-```bash  
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Temperatures                            296.5
 Pressure                                0.1,1,10      atm     
 ```
+````
 
 $N_T$ and $N_P$ can be different. The total number of result files should be:
 
@@ -99,7 +111,7 @@ $$N_\textrm{Total} = N_T \times N_P$$
 
 ## Filters
 
-``UncFilter(Y/N)``, ``Threshold(Y/N)``, and ``QNsFilter(Y/N)`` are filters, please see [**Filters**](`https://pyexocross.readthedocs.io/en/latest/filters.html`).
+``UncFilter(Y/N)``, ``Threshold(Y/N)``, and ``QNsFilter(Y/N)`` are filters, please see [**Filters**](filters.md).
 
 ## Broadeners
 
@@ -114,46 +126,75 @@ If you want to use the default values of the broadeners, please set the `Ratios`
 fractions used as multiplicative weights. They normally sum to 1.0 when the
 listed broadeners represent the complete gas mixture.
 
-***Note*** 
-
-For HITRAN and HITEMP, `Default` uses air broadening (`gamma_air`), consistent with the standard HAPI convention (`GammaL='gamma_air'`). 
+```{note}
+For HITRAN and HITEMP, `Default` uses air broadening (`gamma_air`), consistent with the standard HAPI convention (`GammaL='gamma_air'`).
+```
 
 For standard HITRAN air-broadened calculations, use
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Broadeners                              Air   
 Ratios                                  1.0  
 ```
+````
 
 
-*Example*
 
-```bash
+```{figure} images/previews/crosssections.png
+:alt: MgH absorption cross sections at five temperatures.
+
+MgH absorption cross sections at five temperatures. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/MgH__xsec__T10-5000__0-30000__ExoMol.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-crosssections>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/crosssections.md).
+
+### Example 1
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Broadeners                              Default   
 Ratios                                  1.0  
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Broadeners                              Air      Self  
 Ratios                                  0.7      0.3  
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Broadeners                              H2       He   
 Ratios                                  0.9      0.1   
 ```
+````
 
 Custom reference Lorentzian HWHM coefficients and temperature exponents can be
 supplied for any broadener name. These values replace database broadening
 parameters for ExoMol, ExoAtom, ExoMolHR, HITRAN, and HITEMP. All four rows
 must contain the same number of values.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Broadeners                              H2       He
 Ratios                                  0.85     0.15
 GammaBroadening                         0.06     0.03
 NBroadening                             0.60     0.30
 ```
+````
 
 `GammaBroadening` is $\gamma_0$ (cm$^{-1}$ atm$^{-1}$) at 296 K and 1 atm.
 `NBroadening` is the dimensionless temperature exponent. Each contribution is
@@ -193,31 +234,47 @@ Choose line profile from:
 2. If you want to use your own Lorentzian HWHM list, please add them to the transitions file(s) as a new column on the right. Write `U` here and give this new column index (count start from 0). 
 3. If you need the program to calculate tempertaure and pressure-dependent Loretzian HWHM, please write `N` here.
 
-*Example*
+### Example 1
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Profile                                 SciPyVoigt
 DopplerHWHM(Y/N)                        Y          0.1            # Set Doppler HWHM as a constant 
 LorentzianHWHM(Y/N)                     Y          0.5            # Set Lorentzian HWHM as a constant
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Profile                                 Doppler
 DopplerHWHM(Y/N)                        N          0.3            # Set Doppler HWHM as a constant 
 LorentzianHWHM(Y/N)                     N          0.5            # Set Lorentzian HWHM as a constant
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Profile                                 Gaussian
 DopplerHWHM(Y/N)                        U          4              # Set Doppler HWHM as a constant 
 LorentzianHWHM(Y/N)                     N          0.5            # Set Lorentzian HWHM as a constant
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 Profile                                 SciPyVoigt
 DopplerHWHM(Y/N)                        U          4              # Set Doppler HWHM as a constant 
 LorentzianHWHM(Y/N)                     U          5              # Set Lorentzian HWHM as a constant
 ```
+````
 
 ## Plot cross sections
 
@@ -229,12 +286,15 @@ LorentzianHWHM(Y/N)                     U          5              # Set Lorentzi
 
 `Y-axisLimitXsec`: If you want set the lower limit of y-axis for plotting, please write after `Y-axisLimitXsec`, otherwise, the default lower limit y-axis is 1e-30 ($=10^{-30}$) cm²/molecule.
 
-*Example*
+### Example 1
 
 Save wavenumber in unit of cm⁻¹ in the file and 
 plot logarithm cross sections in unit of cm²/molecule and wavenumber in unit of cm⁻¹.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate stick spectra or cross sections #
 LTE/Non-LTE                             LTE                       # 'LTE' or 'Non-LTE'
 Temperatures                            2000,5000                 # Temperatures in unit of K
@@ -261,11 +321,15 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-25                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 Save wavenumber in unit of cm⁻¹ in the file and 
 plot logarithm cross sections in unit of cm²/molecule and wavelength in unit of nm.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate stick spectra or cross sections #
 LTE/Non-LTE                             LTE                       # 'LTE' or 'Non-LTE'
 Temperatures                            1000:3000:1000            # Temperatures in unit of K
@@ -292,11 +356,15 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wl         nm             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-25                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
 Save wavelength in unit of μm in the file and 
 plot linear cross sections in unit of cm²/molecule and wavelength in unit of nm.
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Calculate stick spectra or cross sections #
 LTE/Non-LTE                             LTE                       # 'LTE' or 'Non-LTE'
 Temperatures                            2000                      # Temperatures in unit of K
@@ -323,10 +391,14 @@ PlotCrossSectionMethod                  lin                       # Plot in line
 PlotCrossSectionWnWl                    wl         nm             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-25                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
-*Example*
+### Example: ExoMol
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                H2O
@@ -393,8 +465,12 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                NO
@@ -461,8 +537,12 @@ PlotCrossSectionMethod                  lin                       # Plot in line
 PlotCrossSectionWnWl                    wl         nm             # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                NO
@@ -529,3 +609,4 @@ PlotCrossSectionMethod                  log                       # Plot in line
 PlotCrossSectionWnWl                    wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[nm or um])
 Y-axisLimitXsec                         1e-30                     # Default value is 1e-30 cm2/molecule
 ```
+````

@@ -3,13 +3,13 @@
 Please provide the line lists, temperature step ``Ntemp`` and the
 maximum of the temperature ``Tmax``.
 
-``Ntemp`` is always set as ``1`` K.
+Set `Ntemp` to the desired temperature step in kelvin.
 
 ``Tmax`` can be set by yourself and the definition file ``.def`` from
 the ExoMol database provides the maximum temperature of each molecule
 for reference.
 
-The temperatures are start from 1 K to ``Tmax`` K in the output file.
+The first output temperature equals the temperature step.
 
 The specific heats equation is:
 
@@ -33,9 +33,12 @@ $$
    \left(\frac{c_2 \tilde{E}_n}{T}\right)^2\exp\left(\frac{c_2 \tilde{E}_n}{T}\right).
 $$
 
-*Example: ExoMol*
+## Example: ExoMol
 
-```bash   
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                CO2
@@ -71,10 +74,14 @@ ChunkSize                               1000000
 Ntemp                                   1                         # The number of temperature steps
 Tmax                                    5000                      # Maximal temperature in K 
 ```
+````
 
-*Example: HITRAN*
+## Example: HITRAN
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                NO
@@ -110,3 +117,11 @@ ChunkSize                               1000000
 Ntemp                                   1                         # The number of temperature steps
 Tmax                                    5000                      # Maximal temperature in K
 ```
+````
+```{figure} images/previews/specificheats.png
+:alt: Molar heat capacities of six molecules as a function of temperature.
+
+Molar heat capacities of six molecules as a function of temperature. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/specificheat__H2O_CO2_SO2_HCN_CO_NO.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-partitionfunc>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/specificheats.md).

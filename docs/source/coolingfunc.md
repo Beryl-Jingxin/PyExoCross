@@ -3,13 +3,13 @@
 Please provide the line lists, temperature step ``Ntemp``
 and the maximum of the temperature ``Tmax``.
 
-``Ntemp`` is always set as ``1`` K.
+Set `Ntemp` to the desired temperature step in kelvin.
 
 ``Tmax`` can be set by yourself and the definition file ``.def`` from
 the ExoMol database provides the maximum temperature of each molecule
 for reference.
 
-The temperatures are start from 1 K to ``Tmax`` K in the output file.
+The first output temperature equals the temperature step.
 
 The cooling functions equation is:
 
@@ -23,9 +23,21 @@ $$
    Q(T)=\sum_n g_n^{\textrm{tot}} e^{-c_2\tilde{E}_n/T}. 
 $$
 
-*Example*
 
-```bash
+```{figure} images/previews/coolingfunc.png
+:alt: Cooling functions for NO, AlO, AlH and MgH.
+
+Cooling functions for NO, AlO, AlH and MgH. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/cooling__NO_AlO_AlH_MgH.pdf>`
+```
+
+See the {ref}`CLI to API parameter mapping <mapping-partitionfunc>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/coolingfunc.md).
+
+## Example: ExoMol
+
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                H2O
@@ -65,7 +77,8 @@ GPUBatchGrid                            256                       # GPU grid-bat
 Ntemp                                   1                         # The number of temperature steps
 Tmax                                    10000                     # Maximal temperature in K 
 ```
+````
 
-***Note***
-
+```{note}
 `CPU` mode is recommended for calculating cooling functions.
+```

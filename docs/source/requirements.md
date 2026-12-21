@@ -1,10 +1,60 @@
-# Requirements
+# Installation and requirements
+
+## Install from PyPI (Python package)
+
+````{container} px-cli
+**CLI - Command**
+
+```bash
+pip install pyexocross
+```
+````
+
+## Update PyExoCross Python package version
+
+````{container} px-cli
+**CLI - Command**
+
+```bash
+python3 -m pip install --upgrade pyexocross
+# OR
+python3 -m pip install --upgrade pyexocross==1.1.22
+# OR
+python3 -m pip install --upgrade --index-url https://pypi.org/simple --no-cache-dir pyexocross==1.1.22
+```
+````
+
+Check your PyExoCross Python package version
+
+````{container} px-cli
+**CLI - Command**
+
+```bash
+python3 -c "import pyexocross as px; print(px.__version__)"
+```
+````
+
+````{container} px-python
+**API - .py / .ipynb**
+
+```python
+import pyexocross as px
+
+print(px.__version__)
+```
+````
+
+For the source checkout and command-line workflow, follow the [command-line instructions](command.md).
 
 ## Install Python packages
+
+````{container} px-cli
+**CLI - Command**
 
 ```bash
 pip install -r requirements.txt
 ```
+````
 
 ## Python packages version
 

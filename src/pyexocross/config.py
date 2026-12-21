@@ -614,6 +614,10 @@ class Config:
          self.tvib_list, self.trot_list, self.vib_label, self.rot_label,
          self.plot_cross_section_yn, self.plot_cross_section_method,
          self.plot_cross_section_wn_wl, self.plot_cross_section_unit, self.limit_yaxis_xsec) = params
+        if self.database == 'ExoAtom':
+            self.atom, self.dataset = self.data_info
+        else:
+            self.molecule, self.isotopologue, self.dataset = self.data_info
         self._validate_broadening()
         self.device = self.run_mode
         self.cache_dir = None

@@ -6,6 +6,7 @@ reference when migrating from `.inp`-based workflows to the Python API.
 
 ---
 
+(mapping-species)=
 ## Species Identification
 
 | `.inp` Keyword | Python Kwarg | Example (`.inp`) | Example (Python) |
@@ -34,6 +35,7 @@ reference when migrating from `.inp`-based workflows to the Python API.
 
 ---
 
+(mapping-toggles)=
 ## Function Toggles
 
 | `.inp` Keyword | Python API Function | `.inp` Value | Python Usage |
@@ -48,15 +50,16 @@ reference when migrating from `.inp`-based workflows to the Python API.
 | `CrossSections` | `px.cross_sections()` | `1` | Call function directly |
 | `StickSpectraCrossSection` | `px.stick_spectra_cross_section()` | `1` | Call function directly |
 
-***Note***
-
+```{note}
 In the Python API, you don't need to set these toggle flags.  Simply calling
 a function (e.g. `px.cross_sections(...)`) automatically enables that
 function.  The toggle is only relevant in `.inp` files or when using
 `px.run()`.
+```
 
 ---
 
+(mapping-cpugpu)=
 ## Computing Resources
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
@@ -71,7 +74,8 @@ function.  The toggle is only relevant in `.inp` files or when using
 
 ### CPU / GPU Example Mapping
 
-**`.inp`**
+````{container} px-cli
+**CLI - .inp**
 
 ```text
 RunMode                                 CPU
@@ -101,7 +105,10 @@ GPUBatchLines                           8192
 GPUBatchGrid                            256
 ```
 
-**Python API**
+````
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.cross_sections(
@@ -126,14 +133,16 @@ px.cross_sections(..., device='GPU', gpu_backend='PyTorch-CUDA')
 px.cross_sections(..., device='GPU', gpu_backend='CuPy-CUDA')
 px.cross_sections(..., device='GPU', gpu_backend='MPS')
 ```
+````
 
-***Notes***:
+```{note}
 - Omit these kwargs to use default CPU mode (`device='CPU'`).
 - Use `gpu_backend='AUTO'` unless you explicitly want a fixed backend.
 - Backend fallback order for `AUTO`: `PyTorch-CUDA -> CuPy-CUDA -> MPS -> CPU`.
 - Backend fallback order for `CUDA`: `PyTorch-CUDA -> CuPy-CUDA -> MPS -> CPU`.
 - GPU acceleration applies to `cooling_functions`, `stick_spectra`,
   `cross_sections`, and `stick_spectra_cross_section`.
+```
 
 ---
 
@@ -153,6 +162,7 @@ For ExoMolHR input, QN labels and formats are derived from the default metadata 
 
 ---
 
+(mapping-conversion)=
 ## Conversion
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
@@ -168,15 +178,17 @@ For ExoMolHR input, QN labels and formats are derived from the default metadata 
 
 ---
 
+(mapping-partitionfunc)=
 ## Partition Functions / Specific Heats / Cooling Functions
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
 |---|---|---|---|
-| `Ntemp` | `ntemp` | `1` | `1` (int) |
+| `Ntemp` | `ntemp` | `1` | Temperature step in K, also the first grid point (`int`) |
 | `Tmax` | `tmax` | `5000` | `5000` (int) |
 
 ---
 
+(mapping-lifetimes)=
 ## Lifetimes
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
@@ -185,6 +197,7 @@ For ExoMolHR input, QN labels and formats are derived from the default metadata 
 
 ---
 
+(mapping-oscillatorstrengths)=
 ## Oscillator Strengths
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
@@ -197,6 +210,7 @@ For ExoMolHR input, QN labels and formats are derived from the default metadata 
 
 ---
 
+(mapping-stickspectra)=
 ## Stick Spectra
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
@@ -220,6 +234,7 @@ is wavenumber for `wn cm-1` and wavelength for `wl nm` or `wl um`.
 
 ---
 
+(mapping-crosssections)=
 ## Cross Sections
 
 All stick spectra parameters above, plus:
@@ -254,6 +269,7 @@ a different coordinate via `PlotCrossSectionWnWl`.
 
 ---
 
+(mapping-nonlte)=
 ## Non-LTE
 
 | `.inp` Keyword | Python Kwarg | `.inp` Format | Python Type |
@@ -281,9 +297,12 @@ a different coordinate via `PlotCrossSectionWnWl`.
 | **Plot toggle** | Function-specific name | Generic `plot=True` |
 | **Unit spec** | Combined `wn cm-1` | Separate `wn_wl`, `wn_wl_unit` |
 
-### Example Side-by-Side
+### Cross-section setting equivalents
 
-**`.inp` file:**
+These excerpts compare the calculation settings. See the [cross-section tutorial](../tutorial/crosssections.md) for complete inputs, paths and executable code.
+
+````{container} px-cli
+**CLI - .inp**
 
 ```
 Database                         ExoMol
@@ -298,7 +317,10 @@ Range                            0  30000
 Profile                          SciPyVoigt
 ```
 
-**Python API equivalent:**
+````
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.cross_sections(
@@ -314,3 +336,4 @@ px.cross_sections(
     profile='SciPyVoigt',
 )
 ```
+````

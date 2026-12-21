@@ -1,5 +1,8 @@
 # Basic information
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorials.md).
+
+
 Basic information includes data source, file path and functions.
 
 ## Data source
@@ -17,9 +20,12 @@ The name of `Database`, `Molecule`, `Isotopologue`, and `Dataset` are necessary.
 
 The molecule and isotopologue ID `SpeciesID` can be set as `0` or any other integers.
 
-*Example*
+### Example: ExoMol
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMol
 Molecule                                H2O
@@ -27,6 +33,7 @@ Isotopologue                            1H2-16O
 Dataset                                 POKAZATEL
 SpeciesID                               11
 ```
+````
 
 **For ExoMol database**
 
@@ -34,15 +41,19 @@ The name of `Database`, `Molecule`, and `Isotopologue` are necessary.
 
 The molecule and isotopologue ID `SpeciesID` can be set as `0` or any other integers.
 
-*Example*
+### Example: ExoMolHR
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoMolHR
 Molecule                                NO
 Isotopologue                            14N-16O
 SpeciesID                               81
 ```
+````
 
 **For HITRAN and HITEMP databases**
 
@@ -52,9 +63,12 @@ The first two digits of `SpeciesID` are molcule ID and the third digit is isotop
 
 The name of `Isotopologue` and `Dataset` can be set as 'none' or any other strings.
 
-*Example*
+### Example: HITRAN
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                CO2
@@ -62,8 +76,12 @@ Isotopologue                            none
 Dataset                                 none
 SpeciesID                               21
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                HITRAN
 Molecule                                C2H2
@@ -71,6 +89,7 @@ Isotopologue                            abcd
 Dataset                                 EfGh
 SpeciesID                               261
 ```
+````
 
 ### Atom and ion database
 
@@ -80,21 +99,29 @@ The name of `Database`, `Atom`, and `Dataset` are necessary.
 
 Only provide two datasets: `NIST` and `Kurucz`.
 
-*Example*
+### Example: ExoAtom
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoAtom
 Atom                                    Ar
 Dataset                                 NIST
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Data source #
 Database                                ExoAtom
 Atom                                    Al
 Dataset                                 Kurucz
 ```
+````
 
 ## File path
 
@@ -134,9 +161,13 @@ inputs and creates a Parquet cache for larger inputs, using the default
 Caches are stored beside the source files in `.pyexocross_cache`; keep the source
 files because PyExoCross uses them to validate cached data.
 
+````{container} px-cli
+**CLI - .inp**
+
 ```text
 Cache                                   Auto
 ```
+````
 
 **For ExoMol database**
 
@@ -182,9 +213,12 @@ Cache                                   Auto
 `LogFilePath` controls log-file output. Give a valid file path to record the
 run, or use `None` to disable logging.
 
-*Example*
+### Example 1
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # File path #
 ReadPath                                /mnt/data/exomol/exomol3_data/
 SavePath                                /home/jingxin/data/pyexocross/
@@ -192,6 +226,7 @@ LogFilePath                             /home/jingxin/data/pyexocross/log/MgH_Ex
 Verbose                                 True
 Cache                                   Parquet
 ```
+````
 
 **For ExoMolHR database**
 
@@ -199,7 +234,7 @@ Cache                                   Parquet
 
 For ExoMolHR line list files, the standard filename formats are: 
 
-<font color=Orange>`ReadPath`</font>/<font color=Pink>`Molecule`</font>/<font color=SkyBlue>`Isotopologue`</font>/<font color=Brown></font><font color=SkyBlue>date__`Isotopologue`__T</font><font color=Brown>.csv</font>
+<font color=Orange>`ReadPath`</font>/<font color=Pink>`Molecule`</font>/<font color=SkyBlue>`Isotopologue`</font>/<font color=Brown></font><font color=Brown>date__</font><font color=SkyBlue>`Isotopologue`</font><font color=Brown>__T</font><font color=Brown>.csv</font>
 
 <font color=Orange>/mnt/data/exomolhr/exomolhr_results</font>/<font color=Pink>NO</font>/<font color=SkyBlue>14N-16O</font>/<font color=Brown>20260311080614__</font><font color=SkyBlue>14N-16O</font><font color=Brown>__1000K.csv</font></font>
 
@@ -217,7 +252,9 @@ However, users can also rename the CSV filenames in any formats as long as `Isot
 
 &#x2705; `Molecule`__`Isotopologue`__T__WNmin-WNmax__Smin.csv
 
-**Note**: This folder should contain only one .csv file.
+```{note}
+This folder should contain only one .csv file.
+```
 
 ```
 └── exomolhr_results
@@ -250,9 +287,12 @@ However, users can also rename the CSV filenames in any formats as long as `Isot
 
 `LogFilePath` accepts a log file path or `None` to disable file logging.
 
-*Example*
+### Example 2
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # File path #
 ReadPath                                /mnt/data/exomolhr/exomolhr_results/
 SavePath                                /home/jingxin/data/pyexocross/
@@ -260,6 +300,7 @@ LogFilePath                             /home/jingxin/data/pyexocross/log/NO_Exo
 Verbose                                 True
 Cache                                   Parquet
 ```
+````
 
 **For ExoAtom database**
 
@@ -303,9 +344,12 @@ Cache                                   Parquet
            │
 ```
 
-*Example*
+### Example 3
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # File path #
 ReadPath                                /mnt/data/exoatom/exoatom_data/
 SavePath                                /home/jingxin/data/pyexocross/
@@ -313,6 +357,7 @@ LogFilePath                             /home/jingxin/data/pyexocross/log/Li_NIS
 Verbose                                 True
 Cache                                   Auto
 ```
+````
 
 **For HITRAN and HITEMP databases**
 
@@ -348,9 +393,12 @@ Cache                                   Auto
            │
 ```
 
-*Example*
+### Example 4
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # File path #
 ReadPath                                /home/jingxin/data/HITRAN/
 SavePath                                /home/jingxin/data/pyexocross/
@@ -358,6 +406,7 @@ LogFilePath                             /home/jingxin/data/pyexocross/log/CO2_HI
 Verbose                                 True
 Cache                                   Parquet
 ```
+````
 
 ## Functions
 
@@ -384,9 +433,12 @@ Use this function or not:
 
 If the value of a function's second column is `0`, then there is no need to do any changes in this function's own section, the program won't process data with this function.
 
-*Example*
+### Example 1
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Functions #
 Conversion                              0
 PartitionFunctions                      0
@@ -397,6 +449,7 @@ OscillatorStrengths                     0
 StickSpectra                            0
 CrossSections                           1
 ```
+````
 
 ## Cores and chunks
 
@@ -420,11 +473,11 @@ The program will run on different cores together.
 - `'CuPy-CUDA'`: NVIDIA CuPy CUDA only; otherwise CPU fallback
 - `'MPS'`: Apple Metal (MPS) only; otherwise CPU fallback
 
-**Note**
-
+```{note}
 - MPS uses float32 kernels, so results can differ slightly from CPU/CUDA float64.
 - If no compatible GPU backend is available, PyExoCross falls back to CPU automatically.
 - GPU acceleration is available for cooling functions, stick spectra, cross sections, and stick spectra + cross sections.
+```
 
 
 `GPUBatchLines`: The maximum number of spectral lines processed in one GPU batch. Default value is 8192.
@@ -436,9 +489,9 @@ Both values may be any positive integer; powers of two and multiples of 32 are
 not required. Reduce either value if the calculation exceeds available GPU
 memory. The final incomplete batch is handled automatically.
 
-**Note**
-
+```{note}
 Some suggestions on setting the number of `NCPUtrans` and `NCPUfiles`.
+```
 
 1. `NCPUtrans` $*$ `NCPUfiles` $\leq$ Your cores number
 2. Some cases (depend on `.trans` files):
@@ -450,9 +503,12 @@ Some suggestions on setting the number of `NCPUtrans` and `NCPUfiles`.
    | Not large           |  Not large            | `NCPUtrans` $\approx$ `NCPUfiles` |
    | Very large          |  Small                | `NCPUtrans` $>1=$ `NCPUfiles`     |
 
-*Example*
+### Example 1
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Cores and chunks #
 NCPUtrans                               2
 NCPUfiles                               4
@@ -462,9 +518,13 @@ GPUBackend                              AUTO                      # AUTO(default
 GPUBatchLines                           8192                      # GPU line-batch size (only used when Device=GPU)
 GPUBatchGrid                            256                       # GPU grid-batch size (only used when Device=GPU)
 ```
+````
 
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Cores and chunks #
 NCPUtrans                               8
 NCPUfiles                               1
@@ -474,8 +534,12 @@ GPUBackend                              AUTO                      # AUTO(default
 GPUBatchLines                           8192                      # GPU line-batch size (only used when Device=GPU)
 GPUBatchGrid                            256                       # GPU grid-batch size (only used when Device=GPU)
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # CUDA policy (NVIDIA)
 # Priority: PyTorch-CUDA -> CuPy-CUDA -> MPS -> CPU fallback
 Device                                  GPU
@@ -483,30 +547,43 @@ GPUBackend                              CUDA
 GPUBatchLines                           8192
 GPUBatchGrid                            256
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Force PyTorch CUDA only
 Device                                  GPU
 GPUBackend                              PyTorch-CUDA
 GPUBatchLines                           8192
 GPUBatchGrid                            256
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Force CuPy CUDA only
 Device                                  GPU
 GPUBackend                              CuPy-CUDA
 GPUBatchLines                           8192
 GPUBatchGrid                            256
 ```
+````
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Force MPS (Apple Silicon)
 Device                                  GPU
 GPUBackend                              MPS
 GPUBatchLines                           8192
 GPUBatchGrid                            256
 ```
+````
 
 ## Quantum numbers
 
@@ -522,16 +599,20 @@ For ExoMolHR input, *PyExoCross* reads the quantum number labels and formats fro
 * The quantum number metadata for ExoMolHR database can be accessed from [https://www.exomol.com/exomolhr/qn/](https://www.exomol.com/exomolhr/qn/).
 * HITRAN2024 supplementary material ([link](https://hitran.org/media/refs/HITRAN_QN_formats.pdf)) provides the notation and format for quanta identifications for reference.
 
-**Note**
-
+```{note}
 You can define the quantum number column name by yourself, but please make sure it has letters without any blanks. \
 e.g. 'c1', 'c2', 'v1', 'v2', 'electronicState', 'electronic_state', '1v', '2v', 'M/E/C'. \
 Wrong format of the quantum number column nams: '1', '2', 'electronic state'.
+```
 
-*Example*
+### Example 1
 
-```bash
+````{container} px-cli
+**CLI - .inp**
+
+```text
 # Quantum numbers for conversion, stick spectra and cross sections #
 QNslabel                                par  e/f   eS    v     Lambda   Sigma    Omega
 QNsformat                               %1s  %1s   %13s  %3d   %1d      %7.1f    %7.1f
 ```
+````

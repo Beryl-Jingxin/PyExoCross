@@ -5,14 +5,8 @@ import argparse
 import multiprocessing as mp
 import concurrent.futures as cf
 import sys
-from pyexocross.config import Config
-from pyexocross.core import get_results
-from pyexocross.base.log import (
-    output_context,
-    parse_logging_info,
-    parse_verbose_info,
-    setup_logging,
-)
+from pyexocross.api import run
+from pyexocross.base.log import output_context, parse_verbose_info
 
 
 def main():
@@ -49,12 +43,10 @@ Examples:
     
     try:
         verbose = parse_verbose_info(args.path)
-        logpath = parse_logging_info(args.path)
-        if logpath is not None:
-            setup_logging(logpath, announce=verbose)
+        result = run(args.path, force_reload=True, verbose=verbose)
         with output_context(verbose):
-            config = Config(inp_filepath=args.path)
-            get_results(config)
+            if result is not None:
+                print(f'Opacity table: {result}')
             print('Done!')
     except Exception as e:
         print(f'Error: {e}', file=sys.stderr)

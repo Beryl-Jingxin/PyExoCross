@@ -31,9 +31,13 @@ by PyExoCross API functions.  Parameters are organized by category.
 The `species_id` is a compact numeric identifier.  The first digit(s) encode
 the species main ID and the last digit encodes the species sub ID:
 
-```
+````{container} px-python
+**API - .py / .ipynb**
+
+```python
 species_id = species_main_id * 10 + species_sub_id
 ```
+````
 
 | Database | Example | `species_id` | Main ID | Sub ID | Meaning |
 |---|---|---|---|---|---|
@@ -94,7 +98,7 @@ For ExoAtom:
 For HITRAN/HITEMP:
 
 ```
-  {read_path}/{molecule}/{isotopologue}/
+{read_path}/{molecule}/{isotopologue}/
 ```
 
 ---
@@ -134,6 +138,9 @@ accelerate file I/O or Parquet decoding.
 
 Typical usage:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 # CPU (default)
 device='CPU'
@@ -160,6 +167,7 @@ gpu_backend='CuPy-CUDA'
 device='GPU'
 gpu_backend='MPS'
 ```
+````
 
 For large line lists (e.g. H2O with billions of lines), increase `chunk_size`
 to reduce I/O overhead.  Set `ncpufiles > 1` if the species has many
@@ -194,6 +202,9 @@ metadata. Metadata namespaces are shortened before matching, so labels such as
 `Herzberg:n1` are requested as `n1`. \
 
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 global_qn_label_list  = ['ElecState', 'v', 'Omega']
 global_qn_format_list = ['%9s', '%2d', '%4s']    # Total: 15 chars
@@ -201,6 +212,7 @@ global_qn_format_list = ['%9s', '%2d', '%4s']    # Total: 15 chars
 local_qn_label_list   = ['J', 'e/f']
 local_qn_format_list  = ['%5.1f', '%2s']         # Total: 15 chars (padded)
 ```
+````
 
 For HITRAN2004 format, both global and local quantum number fields are
 **exactly 15 characters** each.  Ensure the sum of format widths matches.
@@ -264,12 +276,12 @@ that reports the file `Tmax`.
 
 If do not provide `pressure_unit`, PyExoCross uses default pressure unit `atm`. 
 
-***Note***
-
+```{note}
 `wn_wl` and `wn_wl_unit` define the calculation and saved-output coordinate, not just labels. \
 With `wn_wl='WN'`, saved `.stick` and `.xsec` files use wavenumber as the first column. \
 With `wn_wl='WL'`, saved files use wavelength as the first column in `wn_wl_unit`. \
 Plotting parameters can use a different coordinate and only affect figure x-axes.
+```
 
 ---
 
@@ -312,6 +324,9 @@ Used by `px.stick_spectra()`, `px.cross_sections()`, and `px.stick_spectra_cross
 A dictionary mapping quantum number label to a list of accepted value patterns.
 An empty list `[]` means "accept all values".
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 # Accept only v' = 0, 1, 2; v" = 5; v' = 7 and v" = 7, and all parities
 qns_filter = {
@@ -326,6 +341,7 @@ qns_filter = {
     'parity': [],
 }
 ```
+````
 
 ---
 
@@ -353,24 +369,36 @@ must correspond to the quantum number columns in the `.states` file.
 
 **ExoMol override example** (MgH XAB):
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 qnslabel_list  = ['+/-', 'e/f', 'ElecState', 'v', 'Lambda', 'Sigma', 'Omega']
 qnsformat_list = ['%1s', '%1s', '%12s', '%3d', '%3d', '%5.1f', '%5.1f']
 ```
+````
 
 **ExoAtom override example** (Ar NIST):
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 qnslabel_list  = ['configuration', 'Multiple', 'parity']
 qnsformat_list = ['%20s', '%10s', '%2s']
 ```
+````
 
 **HITRAN Example** (NO):
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 qnslabel_list  = ['J', 'X', 'Omega', 'v1', 'Sym', 'F']
 qnsformat_list = ['%5.1f', '%2s', '%3s', '%2d', '%1s', '%5s']
 ```
+````
 
 ---
 
@@ -408,12 +436,16 @@ both custom parameters. For multiple broadeners, `broadeners`, `ratios`,
 `gamma_broadening`, and `n_broadening` must have the same length. A single
 broadener may use either scalars or one-element lists. For example:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 broadeners=['H2', 'He'],
 ratios=[0.85, 0.15],
 gamma_broadening=[0.06, 0.03],
 n_broadening=[0.60, 0.30],
 ```
+````
 
 Each contribution is evaluated independently as
 `ratio * gamma_broadening * (296 / T)**n_broadening * (P_atm / 1 atm)` and then
@@ -428,17 +460,25 @@ For HITRAN and HITEMP, `Default` uses air broadening (`gamma_air`), consistent w
 
 For standard HITRAN air-broadened calculations, use:
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 broadeners=['Air'],
 ratios=[1.0],
 ```
+````
 
 To mix air and self broadening, use for example:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 broadeners=['Air', 'Self'],
 ratios=[0.7, 0.3],
 ```
+````
 
 ---
 
@@ -451,13 +491,13 @@ Used by `px.cross_sections()`.
 | `bin_size` | `float` | `0.1` | Bin size in `wn_wl_unit` (mutually exclusive with `n_point`) |
 | `n_point` | `int` | `None` | Number of grid points (mutually exclusive with `bin_size`) |
 
-***Note***
-
+```{note}
 If both `bin_size` and `n_point` are specified, `n_point` takes precedence and `bin_size` is calculated from the range. \
 For wavelength calculations, `bin_size` is a wavelength interval. \
 For example, `wn_wl='WL'`, `wn_wl_unit='nm'`, and `bin_size=0.01` means a 0.01 nm grid
 spacing. \
 `cutoff`, `alpha_hwhm`, and `gamma_hwhm` remain in cm⁻¹ because line profiles are evaluated in wavenumber space internally.
+```
 
 ---
 
@@ -473,8 +513,8 @@ Used by `px.oscillator_strengths()`, `px.stick_spectra()`, `px.cross_sections()`
 | `plot_unit` | `str` | `'cm-1'` | X-axis unit: `'cm-1'`, `'um'`, or `'nm'` |
 | `limit_yaxis` | `float` | `1e-30` | Lower limit for y-axis |
 
-***Note***
-
+```{note}
 These are **convenience** kwargs that get remapped internally to function-specific names. \
 For example, `plot=True` in
 `px.cross_sections()` becomes `plot_cross_section=True`.
+```

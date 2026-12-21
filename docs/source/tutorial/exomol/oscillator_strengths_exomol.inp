@@ -1,0 +1,43 @@
+# Data source #
+Database                                ExoMol
+Molecule                                MgH
+Isotopologue                            24Mg-1H
+Dataset                                 XAB
+SpeciesID                               666
+
+
+# File path #
+ReadPath                                /Users/beryl/Academic/Data/Database/ExoMol/
+SavePath                                /Users/beryl/Academic/Data/pyexocross/
+LogFilePath                             /Users/beryl/Academic/Data/pyexocross/log/MgH_ExoMol_os.log
+Verbose                                 True
+Cache                                   Parquet
+
+
+# Functions #
+Conversion                              0
+PartitionFunctions                      0
+SpecificHeats                           0
+CoolingFunctions                        0
+Lifetimes                               0
+OscillatorStrengths                     1
+StickSpectra                            0
+CrossSections                           0
+
+
+# Cores and chunks #
+NCPUtrans                               4
+NCPUfiles                               1
+ChunkSize                               1000000
+RunMode                                 CPU                       # CPU(default) or GPU
+GPUBackend                              AUTO                      # AUTO, CUDA, PyTorch-CUDA, CuPy-CUDA, or MPS (only used when RunMode=GPU)
+GPUBatchLines                           8192                      # GPU line-batch size (only used when RunMode=GPU)
+GPUBatchGrid                            256                       # GPU grid-batch size (only used when RunMode=GPU)
+
+
+# Calculate oscillator strengths #
+gf/f                                    f
+PlotOscillatorStrength(Y/N)             Y         
+PlotOscillatorStrengthMethod            log                       # Plot in linear (lin) or logarithm (log)
+PlotOscillatorStrengthWnWl              wn         cm-1           # Wavenumber (wn in unit cm-1) or wavelength (wl in unit[um or nm])
+Y-axisLimitOscillatorStrength           1e-30                     # Default value is 1e-30

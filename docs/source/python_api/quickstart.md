@@ -1,65 +1,40 @@
-# Quick Start
+# Your first Python calculation
 
-This guide walks you through the basics of using PyExoCross as a Python
-library in under 5 minutes.
+Use the [CLI to API parameter mapping](inp_mapping.md) to look up equivalent input-file keywords and Python arguments.
+
+Calculate an absorption cross section, inspect the spectral grid and select the result for a single temperature and pressure. For other tasks, use the [tutorial overview](../tutorials.md).
 
 ## Installation
+
+````{container} px-cli
+**CLI - Command**
 
 ```bash
 # Install PyExoCross python package
 pip install pyexocross
 ```
+````
 
 ## Import
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
 
 print(px.__version__)
 ```
+````
 
-## Choose CPU or GPU
+## Prepare the MgH data
 
-PyExoCross defaults to CPU mode.
-
-```python
-# Explicit CPU mode (default)
-run_mode='CPU'
-
-# GPU mode with automatic backend selection (recommended)
-run_mode='GPU'
-gpu_backend='AUTO'   # PyTorch-CUDA -> CuPy-CUDA -> MPS -> CPU fallback
-gpu_batch_lines=8192
-gpu_batch_grid=256
-
-# CUDA mode (PyTorch-CUDA first, then CuPy-CUDA, then MPS fallback)
-run_mode='GPU'
-gpu_backend='CUDA'
-
-# Force PyTorch CUDA only
-run_mode='GPU'
-gpu_backend='PyTorch-CUDA'
-
-# Force CuPy CUDA only
-run_mode='GPU'
-gpu_backend='CuPy-CUDA'
-
-# Force MPS (Apple Metal)
-run_mode='GPU'
-gpu_backend='MPS'
-```
-
-`gpu_batch_lines` and `gpu_batch_grid` set the maximum numbers of spectral
-lines and spectral grid points processed in one GPU batch, respectively. GPU
-memory use generally increases with their product. Both may be any positive
-integer; powers of two and multiples of 32 are not required.
-
-If no selected backend is available, PyExoCross falls back to CPU formulas.
-
-GPU acceleration is available for `cooling_functions`, `stick_spectra`,
-`cross_sections`, and `stick_spectra_cross_section`.  
+Follow the [ExoMol download example](examples.md#download-exomol-data) for ²⁴MgH and select the XAB line list. Set `read_path` below to the root containing the downloaded ExoMol data and `save_path` to your output directory. The first calculation uses the default CPU backend.
 
 ## Minimal Example: Cross Sections from ExoMol
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -96,11 +71,15 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ## Keep the result in Python
 
 The default `output='files'` saves files and returns `None`. For interactive
 work, request an in-memory result:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 result = px.cross_sections(
@@ -122,12 +101,16 @@ result = px.cross_sections(
 xsec = result.select(T=300, P=1.0)
 grid = result.coords['wavenumber']
 ```
+````
 
 Use `output='both'` to return the result and save files. See
 [**Interactive results**](interactive_results.md) for combined calculations,
 Non-LTE selection, units, parameters, timing, and help.
 
 ## Minimal Example: Cross Sections from ExoMolHR
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -165,8 +148,12 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ## Minimal Example: Cross Sections from ExoAtom
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -202,8 +189,12 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ## Minimal Example: Cross Sections from HITRAN
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 import pyexocross as px
@@ -239,10 +230,14 @@ px.cross_sections(
     limit_yaxis=1e-30
 )
 ```
+````
 
 ## Using an `.inp` File
 
 If you already have a `.inp` configuration file, you can run it directly:
+
+````{container} px-python
+**API - .py / .ipynb**
 
 ```python
 px.run('/path/to/MgH_ExoMol.inp')
@@ -250,13 +245,18 @@ px.run('/path/to/MgH_ExoMol.inp')
 # Use force_reload=True if you edited the same .inp file in this session
 px.run('/path/to/MgH_ExoMol.inp', force_reload=True)
 ```
+````
 
 Or call a specific function from a `.inp` file (ignoring the on/off switches
 in the file):
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.cross_sections(inp_filepath='/path/to/MgH_ExoMol.inp')
 ```
+````
 
 ## Key Concepts
 
@@ -306,6 +306,9 @@ with `log='auto'` writes a log. Use `log='none'` to disable file logging.
 Use `verbose=False` to hide normal terminal output and progress bars while
 retaining any enabled log file.
 
+````{container} px-python
+**API - .py / .ipynb**
+
 ```python
 px.partition_functions(
     ...,
@@ -314,15 +317,65 @@ px.partition_functions(
     verbose=False,
 )
 ```
+````
 
 For `.inp` workflows, use:
+
+````{container} px-cli
+**CLI - .inp**
 
 ```text
 LogFilePath                             None
 Verbose                                 True
 ```
+````
 
 This shows normal terminal output without creating a log file.
+
+## Choose CPU or GPU
+
+PyExoCross defaults to CPU mode.
+
+````{container} px-python
+**API - .py / .ipynb**
+
+```python
+# Explicit CPU mode (default)
+run_mode='CPU'
+
+# GPU mode with automatic backend selection (recommended)
+run_mode='GPU'
+gpu_backend='AUTO'   # PyTorch-CUDA -> CuPy-CUDA -> MPS -> CPU fallback
+gpu_batch_lines=8192
+gpu_batch_grid=256
+
+# CUDA mode (PyTorch-CUDA first, then CuPy-CUDA, then MPS fallback)
+run_mode='GPU'
+gpu_backend='CUDA'
+
+# Force PyTorch CUDA only
+run_mode='GPU'
+gpu_backend='PyTorch-CUDA'
+
+# Force CuPy CUDA only
+run_mode='GPU'
+gpu_backend='CuPy-CUDA'
+
+# Force MPS (Apple Metal)
+run_mode='GPU'
+gpu_backend='MPS'
+```
+````
+
+`gpu_batch_lines` and `gpu_batch_grid` set the maximum numbers of spectral
+lines and spectral grid points processed in one GPU batch, respectively. GPU
+memory use generally increases with their product. Both may be any positive
+integer; powers of two and multiples of 32 are not required.
+
+If no selected backend is available, PyExoCross falls back to CPU formulas.
+
+GPU acceleration is available for `cooling_functions`, `stick_spectra`,
+`cross_sections`, and `stick_spectra_cross_section`.
 
 ## Next Steps
 
@@ -330,4 +383,3 @@ This shows normal terminal output without creating a log file.
 - [**Functions Reference**](functions.md) -- Detailed documentation for every function
 - [**Parameters Reference**](parameters.md) -- Complete list of all parameters with types and defaults
 - [**Examples**](examples.md) -- Full working examples for ExoMol, ExoAtom, and HITRAN
-- [**`.inp` File Mapping**](inp_mapping.md) -- Mapping between `.inp` keywords and Python kwargs

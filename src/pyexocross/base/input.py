@@ -248,6 +248,16 @@ def inp_para(inp_filepath):
     SpecificHeats = int(inp_df[col0.isin(['SpecificHeats'])][1].iloc[0])
     StickSpectra = int(inp_df[col0.isin(['StickSpectra'])][1].iloc[0])
     CrossSections = int(inp_df[col0.isin(['CrossSections'])][1].iloc[0])
+    opacity = col0.eq('OpacityOutput').any()
+    if opacity:
+        from ..opacity.inp import parseAxis
+
+        if CrossSections != 1 or any((
+            Conversion, PartitionFunctions, CoolingFunctions, Lifetimes,
+            OscillatorStrengths, SpecificHeats, StickSpectra,
+        )):
+            raise ValueError('OpacityOutput requires CrossSections 1 and other functions disabled.')
+
     
     # Cores and chunks
     ncputrans = int(inp_df[col0.isin(['NCPUtrans'])][1].iloc[0])
@@ -431,7 +441,11 @@ def inp_para(inp_filepath):
             and not method_rows.empty
             and method_rows[1].values[0].upper()[0] == 'D'
         )
-        if density_nlte:
+        if opacity:
+            if LTEORNLTE != 'L':
+                raise ValueError('Opacity tables require LTE absorption.')
+            T_list, _ = parseAxis(inp_df.loc[col0.eq('Temperatures')].iloc[0], 'Temperatures')
+        elif density_nlte:
             T_list = []
         else:
             temp_str = inp_df[col0.isin(['Temperatures'])][1].values[0]
@@ -647,9 +661,11 @@ def inp_para(inp_filepath):
         unit_token = pressure_rows[2].iloc[0] if not pressure_rows.empty else None
         P_unit = (str(unit_token).lower() if pd.notna(unit_token)
                   and not str(unit_token).startswith('#') else 'atm')
-        if P_unit not in ('atm', 'bar'):
+        if opacity:
+            P_list, P_unit = parseAxis(pressure_rows.iloc[0], 'Pressures')
+        elif P_unit not in ('atm', 'bar'):
             raise ValueError("Pressure unit must be 'atm' or 'bar'.")
-        if 'DOP' not in profile and 'GAU' not in profile:
+        elif 'DOP' not in profile and 'GAU' not in profile:
             press_str = pressure_rows[1].values[0]
             P_list = [float(press) for press in parse_TP_values(press_str)]
         else:
