@@ -1,5 +1,7 @@
 # Specific heats
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-partitionfunc). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/specificheats.md).
+
 Please provide the line lists, temperature step ``Ntemp`` and the
 maximum of the temperature ``Tmax``.
 
@@ -32,6 +34,13 @@ $$
    Q''(T) = T^2\frac{\mathrm{d}^2 Q}{\mathrm{d} T^2}+2Q' =\sum_n g_n^{\textrm{tot}}
    \left(\frac{c_2 \tilde{E}_n}{T}\right)^2\exp\left(\frac{c_2 \tilde{E}_n}{T}\right).
 $$
+
+
+```{figure} images/previews/specificheats.png
+:alt: Molar heat capacities of six molecules as a function of temperature.
+
+Molar heat capacities of six molecules as a function of temperature. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/specificheat__H2O_CO2_SO2_HCN_CO_NO.pdf>`
+```
 
 ## Example: ExoMol
 
@@ -118,10 +127,3 @@ Ntemp                                   1                         # The number o
 Tmax                                    5000                      # Maximal temperature in K
 ```
 ````
-```{figure} images/previews/specificheats.png
-:alt: Molar heat capacities of six molecules as a function of temperature.
-
-Molar heat capacities of six molecules as a function of temperature. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/specificheat__H2O_CO2_SO2_HCN_CO_NO.pdf>`
-```
-
-See the {ref}`CLI to API parameter mapping <mapping-partitionfunc>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/specificheats.md).

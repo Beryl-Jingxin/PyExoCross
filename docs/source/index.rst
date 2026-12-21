@@ -1,6 +1,12 @@
 PyExoCross
 ==========
 
+.. image:: _static/PyExoCross_logo.svg
+   :alt: PyExoCross logo
+   :align: center
+   :class: px-home-logo
+   :width: 240px
+
 Calculate atomic and molecular spectra, cross sections and thermodynamic properties from spectroscopic line lists.
 Run calculations from an input file or call PyExoCross directly from Python.
 

@@ -113,7 +113,7 @@ pygments_style = None
 #
 html_theme = 'sphinx_book_theme'
 html_title = 'PyExoCross'
-html_logo = 'favicon.ico'
+html_logo = '_static/PyExoCross_logo.svg'
 html_theme_options = {'logo': {'text': 'PyExoCross'}}
 html_sidebars = {'**': ['navbar-logo.html', 'sidebar-search.html', 'sbt-sidebar-nav.html']}
 myst_heading_anchors = 3

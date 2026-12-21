@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 130 1150 760">
+<title>PyExoCross</title>
+<defs>
+<linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38738f"/><stop offset=".5" stop-color="#35778f"/><stop offset="1" stop-color="#35778f"/></linearGradient>
+<linearGradient id="spectrum"><stop stop-color="#3585aa"/><stop offset=".35" stop-color="#91b89c"/><stop offset=".65" stop-color="#fed27a"/><stop offset="1" stop-color="#ff9330"/></linearGradient>
+<linearGradient id="top" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#95a68a"/><stop offset="1" stop-color="#307792"/></linearGradient>
+<clipPath id="ringcut" clipPathUnits="userSpaceOnUse"><path d="M1100 140 H1320 V175 C1290 213 1210 254 1100 278 Z M1100 297 C1190 283 1270 244 1320 194 V330 H1100 Z"/></clipPath><clipPath id="orbitcut" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M200 100 H1400 V950 H200 Z M1138 237 A71 71 0 1 0 1280 237 A71 71 0 1 0 1138 237 Z"/></clipPath>
+</defs>
+<path fill="url(#orbit)" d="M449 496 C310 601 214 692 225 769 C239 925 548 889 884 737 C590 861 353 867 296 767 C254 692 330 593 449 496Z"/>
+<g clip-path="url(#orbitcut)"><path fill="url(#top)" transform="rotate(180 775 540)" d="M449 496 C310 601 214 692 225 769 C239 925 548 889 884 737 C590 861 353 867 296 767 C254 692 330 593 449 496Z"/></g>
+<g fill="#2b363d">
+<path d="M418 348 H721 C803 348 831 377 907 456 L839 523 L779 458 C756 432 732 420 701 420 H485Z"/>
+<path d="M490 510 H708 C741 510 766 494 777 467 L831 529 C788 567 752 586 701 586 H586 Q574 586 567 600 L499 745 Q413 758 348 791Z"/>
+<path d="M519 764 C621 665 755 619 850 534 L1013 365 Q1031 346 1063 346 H1160 C1090 425 1030 491 976 538 L1193 762 H1075 Q1042 762 1020 738 L868 586 C771 655 642 710 519 764Z"/>
+</g>
+<path transform="translate(180 130) scale(.82 .82)" fill="url(#spectrum)" d="M544 750 Q583 733 612 721 Q617 719 621 710 Q625 702 629 712 Q634 719 648 713 Q659 710 662 688 Q666 669 671 686 Q676 706 691 704 Q716 702 720 667 Q728 623 735 664 Q740 697 754 696 Q774 696 778 663 Q785 613 791 663 Q796 694 808 694 Q825 696 829 640 Q839 503 847 633 Q852 696 866 696 Q882 697 886 665 Q891 623 897 665 Q901 701 914 702 Q925 704 928 688 Q932 670 936 689 Q941 709 950 708 Q956 704 960 712 Q974 719 997 731 Q784 678 544 750Z"/>
+<circle cx="1209" cy="237" r="53" fill="#db9043" clip-path="url(#ringcut)"/>
+<path d="M1155 244 C1111 269 1109 290 1151 280 C1202 269 1270 234 1297 209 C1310 194 1292 188 1251 202 L1254 207 C1284 197 1291 201 1282 211 C1255 238 1185 269 1148 274 C1127 277 1130 269 1156 250Z" fill="#9bab8c"/>
+<path transform="translate(487.5 465) scale(1.43) translate(-1132 -181)" fill="#da9345" d="M1132 151 Q1135 174 1140 176 L1156 181 L1140 186 Q1135 188 1132 211 Q1128 188 1124 186 L1108 181 L1124 176 Q1129 173 1132 151Z"/>
+</svg>
