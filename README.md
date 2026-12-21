@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo/PyExoCross_logo.svg" width="240" alt="PyExoCross logo">
+</p>
+
 <h1 align="center">PyExoCross</h1>
 
 <p align="center">

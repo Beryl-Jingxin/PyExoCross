@@ -20,7 +20,6 @@ article .contents.local > :last-child { margin-bottom: 0; }
 }
 
 .bd-sidebar-primary .navbar-brand img.logo__image {
-  order: 1;
   width: 140px;
   max-width: 100%;
   max-height: none;
