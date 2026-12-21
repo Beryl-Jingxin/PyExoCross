@@ -15,7 +15,6 @@ For an input or runtime error, use the [error report guide](report.md) to match 
 :maxdepth: 1
 
 versions
-cite
 report
 license
 ```

@@ -1,8 +1,9 @@
 .. image:: _static/PyExoCross_logo.svg
    :alt: PyExoCross logo
    :align: center
-   :class: px-home-logo
+   :class: px-home-logo dark-light
    :width: 240px
+
 
 PyExoCross
 ==========
