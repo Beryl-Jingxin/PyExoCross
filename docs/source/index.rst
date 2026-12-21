@@ -52,3 +52,4 @@ Developers and contact
    reference
    tutorials
    project
+   cite
