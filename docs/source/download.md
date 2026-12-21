@@ -1,7 +1,5 @@
 # Database Downloading
 
-Use the [CLI to API parameter mapping](python_api/inp_mapping.md) to look up equivalent input-file keywords and Python arguments.
-
 PyExoCross provides a built-in Python API for downloading molecular and atomic data from external databases, including **ExoMol**, **ExoAtom**, **ExoMolHR**, and **HITRAN**.
 
 ---

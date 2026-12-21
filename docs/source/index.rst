@@ -42,7 +42,7 @@ Developers and contact
    :maxdepth: 3
 
    getting-started
-   tutorials
    user-guide
    reference
+   tutorials
    project

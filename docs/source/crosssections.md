@@ -1,4 +1,7 @@
 # Cross sections
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-crosssections). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/crosssections.md).
+
+
 
 `LTE/Non-LTE`: Choose `LTE` or `Non-LTE`. \
 If you choose `LTE`, please ignore `# Calculate non-LTE #` section. \
@@ -9,8 +12,6 @@ If you choose `Non-LTE`, more details can be found from [**Non-LTE**](nonlte.md)
 `Range`: Give two values as the minimum and maximum of the wavenumber range in unit of cm⁻¹ or wavelength range in unit of μm or nm. Please use the same unit as `WnWlUnit`. Don't use `,` or `;` between these two numbers, just leave blank here.
 
 `Absorption/Emission`: Choose `Absorption` or `Emission`.
-
-
 
 `Npoints/BinSize`: `Npoints` is the number of the points in grid. `BinSize` is the interval size of the grid; use the same unit as `WnWlUnit`.
 
@@ -141,17 +142,7 @@ Ratios                                  1.0
 ```
 ````
 
-
-
-```{figure} images/previews/crosssections.png
-:alt: MgH absorption cross sections at five temperatures.
-
-MgH absorption cross sections at five temperatures. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/MgH__xsec__T10-5000__0-30000__ExoMol.pdf>`
-```
-
-See the {ref}`CLI to API parameter mapping <mapping-crosssections>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/crosssections.md).
-
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**
@@ -234,7 +225,7 @@ Choose line profile from:
 2. If you want to use your own Lorentzian HWHM list, please add them to the transitions file(s) as a new column on the right. Write `U` here and give this new column index (count start from 0). 
 3. If you need the program to calculate tempertaure and pressure-dependent Loretzian HWHM, please write `N` here.
 
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**
@@ -286,7 +277,7 @@ LorentzianHWHM(Y/N)                     U          5              # Set Lorentzi
 
 `Y-axisLimitXsec`: If you want set the lower limit of y-axis for plotting, please write after `Y-axisLimitXsec`, otherwise, the default lower limit y-axis is 1e-30 ($=10^{-30}$) cm²/molecule.
 
-### Example 1
+### Example
 
 Save wavenumber in unit of cm⁻¹ in the file and 
 plot logarithm cross sections in unit of cm²/molecule and wavenumber in unit of cm⁻¹.
@@ -392,6 +383,12 @@ PlotCrossSectionWnWl                    wl         nm             # Wavenumber (
 Y-axisLimitXsec                         1e-25                     # Default value is 1e-30 cm2/molecule
 ```
 ````
+
+```{figure} images/previews/crosssections.png
+:alt: MgH absorption cross sections at five temperatures.
+
+MgH absorption cross sections at five temperatures. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/MgH__xsec__T10-5000__0-30000__ExoMol.pdf>`
+```
 
 ### Example: ExoMol
 

@@ -2,6 +2,8 @@
 
 Radiative lifetimes describe how long an excited state survives spontaneous emission.
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-lifetimes). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/lifetimes.md).
+
 Set `Compress(Y/N)` to `Y` to write a compressed `.states.bz2` file or to `N` for a plain `.states` file.
 
 The lifetimes equation is:
@@ -16,8 +18,6 @@ $$
 
 Radiative lifetimes of NO, MgH and AlH as a function of state energy. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/lifetime__NO_MgH_AlH.pdf>`
 ```
-
-See the {ref}`CLI to API parameter mapping <mapping-lifetimes>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/lifetimes.md).
 
 ## Example: ExoMol
 

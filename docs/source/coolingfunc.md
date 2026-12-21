@@ -1,5 +1,7 @@
 # Cooling functions
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-partitionfunc). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/coolingfunc.md).
+
 Please provide the line lists, temperature step ``Ntemp``
 and the maximum of the temperature ``Tmax``.
 
@@ -29,8 +31,6 @@ $$
 
 Cooling functions for NO, AlO, AlH and MgH. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/cooling__NO_AlO_AlH_MgH.pdf>`
 ```
-
-See the {ref}`CLI to API parameter mapping <mapping-partitionfunc>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/coolingfunc.md).
 
 ## Example: ExoMol
 

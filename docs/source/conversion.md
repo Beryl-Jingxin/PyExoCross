@@ -2,6 +2,8 @@
 
 *PyExoCross* can convert data format between the ExoMol and HITRAN (HITRAN 2004 edition 160-character records) formats.
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-conversion). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/conversion.md).
+
 | Database | ExoMol format | HITRAN format |
 | :------: | :-----------: | :-----------: |
 | ExoMol   | &#x2705;      |               |
@@ -64,8 +66,6 @@ In the standard HITRAN2004 format, both global and local quantum numbers have 15
 
 `ConvThreshold(Y/N)`: If it is yes, the value is the minimum intensity you require, in unit of cm/molecule.
 
-
-See the {ref}`CLI to API parameter mapping <mapping-conversion>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/conversion.md).
 
 ## Convert data format from ExoMol to HITRAN
 

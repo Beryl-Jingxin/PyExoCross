@@ -1,6 +1,9 @@
 # Stick spectra and Cross sections
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-stickspectracrosssection). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/stickspectracrosssection.md).
+
 If you want to calculate stick spectra and cross sections simultaneously, you can set `StickSpectra` and `CrossSections` both to 1 and the program can calculate them together. This is more efficient than calculating them separately as it avoids redundant transition loading.
+
 
 ## Parameters
 
@@ -29,9 +32,6 @@ Cross-section `BinSize` uses the same unit as
 The plotting options (`PlotStickSpectraWnWl` and
 `PlotCrossSectionWnWl`) only control plot x-axes.
 ```
-
-
-See the {ref}`CLI to API parameter mapping <mapping-crosssections>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/stickspectracrosssection.md).
 
 ### Example Configuration
 

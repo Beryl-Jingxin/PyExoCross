@@ -1,5 +1,7 @@
 # Non-LTE
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-nonlte). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/nonlte.md).
+
 `NLTEMethod` selects the population model:
 
 `T`: two-temperature distribution using `Tvib` and `Trot`.
@@ -115,8 +117,6 @@ For method `T`, the profile temperature is `Trot`. Method `D` also uses
 `Trot`. Custom broadening is ignored by Doppler and Gaussian profiles. Setting
 `LorentzianHWHM(Y/N)` to `Y` supplies a final constant HWHM and takes priority.
 
-
-See the {ref}`CLI to API parameter mapping <mapping-nonlte>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/nonlte.md).
 
 ### Example: ExoMol
 

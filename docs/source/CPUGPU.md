@@ -2,7 +2,7 @@
 
 This page explains how to run ***PyExoCross*** in CPU mode or GPU mode, and which functions support GPU acceleration.
 
-See the {ref}`CLI to API parameter mapping <mapping-cpugpu>` for the corresponding Python keywords.
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-cpugpu). 
 
 ```{figure} images/previews/cpugpu.png
 :alt: Measured CPU and GPU runtimes for individual line profiles in the published benchmark.

@@ -1,9 +1,8 @@
 # Basic information
 
-The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorials.md).
-
-
 Basic information includes data source, file path and functions.
+
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorials.md).
 
 ## Data source
 
@@ -213,7 +212,7 @@ Cache                                   Auto
 `LogFilePath` controls log-file output. Give a valid file path to record the
 run, or use `None` to disable logging.
 
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**
@@ -433,7 +432,7 @@ Use this function or not:
 
 If the value of a function's second column is `0`, then there is no need to do any changes in this function's own section, the program won't process data with this function.
 
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**
@@ -503,7 +502,7 @@ Some suggestions on setting the number of `NCPUtrans` and `NCPUfiles`.
    | Not large           |  Not large            | `NCPUtrans` $\approx$ `NCPUfiles` |
    | Very large          |  Small                | `NCPUtrans` $>1=$ `NCPUfiles`     |
 
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**
@@ -605,7 +604,7 @@ e.g. 'c1', 'c2', 'v1', 'v2', 'electronicState', 'electronic_state', '1v', '2v', 
 Wrong format of the quantum number column nams: '1', '2', 'electronic state'.
 ```
 
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**

@@ -1,5 +1,7 @@
 # Oscillator strengths
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-oscillatorstrengths). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/oscillatorstrengths.md).
+
 Weighted oscillator strength ``gf``, which is what people usually use.  
 ``f`` is the actual oscillator strength and the actual value of ``f`` is ``gf`` divided by ``g"``.
 Sometimes people need oscillator strength ``f``, not ``gf``. 
@@ -20,16 +22,7 @@ HITRAN data: g', g", oscillator strength and wavenuber v.
 
 ``Y-axisLimitOscillatorStrength``: If you want set the lower limit of y-axis for plotting, please write here, otherwise, the default lower limit y-axis is 1e-30.
 
-
-```{figure} images/previews/oscillatorstrengths.png
-:alt: Oscillator strengths of NO, MgH and AlH.
-
-Oscillator strengths of NO, MgH and AlH. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/oscillatorstrength__NO_MgH_AlH.pdf>`
-```
-
-See the {ref}`CLI to API parameter mapping <mapping-oscillatorstrengths>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/oscillatorstrengths.md).
-
-### Example 1
+### Example
 
 ````{container} px-cli
 **CLI - .inp**
@@ -57,12 +50,18 @@ Y-axisLimitOscillatorStrength           1e-30                     # Default valu
 ```
 ````
 
-
 The oscillator strengths equation is:
 
 $$
     gf=\frac{g_\textrm{tot}' A_{fi}}{(c \tilde{v}_{fi})^2}.
 $$
+
+```{figure} images/previews/oscillatorstrengths.png
+:alt: Oscillator strengths of NO, MgH and AlH.
+
+Oscillator strengths of NO, MgH and AlH. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/oscillatorstrength__NO_MgH_AlH.pdf>`
+```
+
 
 ### Example: ExoMol
 

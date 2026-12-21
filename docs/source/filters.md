@@ -37,7 +37,7 @@ Inside `[]` use `,` and `;` don't write any blank inside the `[]`. Outside `[]`,
 For one quantum number label, write in one `[]`, you can provide the quantum number values for upper and lower states, and seperated by `,`. \
 For one quantum number label, write in one `[]`, you can provide more than one pair of values, and seperated by `;`.
 
-### Example 1
+### Example
 
 `v1[]` means you want quantum number label v1 and you want all quantum number values of this label v1. \
 `v1[1,0]` means you want quantum number label v1 and you want the upper QN = 1 and lower QN = 0. So v1' = 1 and v1" = 0. \
@@ -56,7 +56,7 @@ e.g. 'c1', 'c2', 'v1', 'v2', 'electronicState', 'electronic_state', '1v', '2v', 
 Wrong format of the quantum number column nams: '1', '2', 'electronic state'.
 ```
 
-### Example 2
+### Example
 
 Save all of `+/-`, all of `e/f`, and part of `v` (v'=1 and v"=any + v'=2 and v"=2 + v'=2 and v"=1 + v'=any and v"=0) quantum numbers into the result file.
 

@@ -1,5 +1,7 @@
 # Stick spectra
 
+The settings below use input-file keywords. For their Python equivalents, see the [CLI to API parameter mapping](python_api/inp_mapping.md#mapping-stickspectra). To run a complete example in either interface, choose a calculation and database in the [tutorials](tutorial/stickspectra.md).
+
 `LTE/Non-LTE`: Choose `LTE` or `Non-LTE`. \
 If you choose `LTE`, please ignore `# Calculate non-LTE #` section. \
 If you choose `Non-LTE`, more details can be found from [**Non-LTE**](nonlte.md).
@@ -69,16 +71,7 @@ For ExoMol, ExoMolHR, and ExoAtom input, QN labels and formats used by `QNsFilte
 
 `Y-axisLimitStickSpectra`: If you need set the lower limit of y-axis for plotting, please write after `Y-axisLimitStickSpectra`, otherwise, the default lower limit y-axis is 1e-30 ($=10^{-30}$) in unit of cm/molecule.
 
-
-```{figure} images/previews/stickspectra.png
-:alt: MgH absorption line intensities at five temperatures.
-
-MgH absorption line intensities at five temperatures. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/MgH__stick__T10-5000__0-30000__ExoMol.pdf>`
-```
-
-See the {ref}`CLI to API parameter mapping <mapping-stickspectra>` for the corresponding Python keywords. [Run the CLI and notebook examples](tutorial/stickspectra.md).
-
-### Example 1
+### Example
 
 Save wavenumber in unit of cm⁻¹ in the file and 
 plot logarithm stick spectra in unit of cm/molecule and wavenumber in unit of cm⁻¹.
@@ -157,6 +150,14 @@ PlotStickSpectraWnWl                    wl         nm             # Wavenumber (
 Y-axisLimitStickSpectra                 1e-30                     # Default value is 1e-30 cm/molecule
 ```
 ````
+
+
+```{figure} images/previews/stickspectra.png
+:alt: MgH absorption line intensities at five temperatures.
+
+MgH absorption line intensities at five temperatures. [Zhang et al. (2024)](https://doi.org/10.1093/rasti/rzae016) · {download}`Original PDF <images/MgH__stick__T10-5000__0-30000__ExoMol.pdf>`
+```
+
 
 ### Example: ExoMol
 
