@@ -6,7 +6,7 @@ Use the [CLI to API parameter mapping](python_api/inp_mapping.md) to look up equ
 
 ## Choose a calculation
 
-Choose a task, then a database. Each combination has a complete input file and a standalone notebook. The CLI writes files under `output/`; the Python examples show the result directly. HITRAN and HITEMP example outputs use ¹⁴N¹⁶O records up to 150 cm⁻¹ from the respective databases. Quantities that sum over states or transitions depend on this input coverage. The ExoMolHR examples use the NO XABC CSV line list.
+Choose a task, then a database. Each combination has a complete input file and a standalone notebook. The CLI writes files under `output/`; the Python examples show the result directly. HITRAN and HITEMP share examples that use HITRAN ¹⁴N¹⁶O records up to 150 cm⁻¹. Quantities that sum over states or transitions depend on this input coverage. The ExoMolHR examples use the NO XABC CSV line list.
 
 ```{tip}
 Use the same database release and isotopologue when comparing results. Set the paths in the input file or notebook to your local directories.

@@ -37,7 +37,9 @@ Use `px.load` to prepare a line list for several Python calculations. In a CLI c
 ```
 ````
 
-## HITRAN
+## HITRAN and HITEMP
+
+The examples below use HITRAN NO data. To use the same examples with HITEMP, set `Database` or `database` to `HITEMP`, update the dataset name and input path, and provide the HITEMP line list and its matching partition function. Keep the same species ID for the same isotopologue.
 
 ````{container} px-python
 **API - .py / .ipynb**
@@ -45,16 +47,5 @@ Use `px.load` to prepare a line list for several Python calculations. In a CLI c
 {download}`load_hitran.ipynb <hitran/load_hitran.ipynb>`
 
 ```{notebook-cell} hitran/load_hitran.ipynb
-```
-````
-
-## HITEMP
-
-````{container} px-python
-**API - .py / .ipynb**
-
-{download}`load_hitemp.ipynb <hitemp/load_hitemp.ipynb>`
-
-```{notebook-cell} hitemp/load_hitemp.ipynb
 ```
 ````

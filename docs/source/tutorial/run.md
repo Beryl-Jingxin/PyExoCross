@@ -91,7 +91,9 @@ python run.py -p run_exoatom.inp
 ```
 ````
 
-## HITRAN
+## HITRAN and HITEMP
+
+The examples below use HITRAN NO data. To use the same examples with HITEMP, set `Database` or `database` to `HITEMP`, update the dataset name and input path, and provide the HITEMP line list and its matching partition function. Keep the same species ID for the same isotopologue.
 
 ````{container} px-cli
 **CLI - .inp**
@@ -117,34 +119,5 @@ python run.py -p run_hitran.inp
 {download}`run_hitran.ipynb <hitran/run_hitran.ipynb>`
 
 ```{notebook-cell} hitran/run_hitran.ipynb
-```
-````
-
-## HITEMP
-
-````{container} px-cli
-**CLI - .inp**
-
-{download}`run_hitemp.inp <hitemp/run_hitemp.inp>`
-
-```{literalinclude} hitemp/run_hitemp.inp
-:language: text
-```
-
-```{rubric} CLI - Command
-:class: command-title
-```
-
-```bash
-python run.py -p run_hitemp.inp
-```
-````
-
-````{container} px-python
-**API - .py / .ipynb**
-
-{download}`run_hitemp.ipynb <hitemp/run_hitemp.ipynb>`
-
-```{notebook-cell} hitemp/run_hitemp.ipynb
 ```
 ````

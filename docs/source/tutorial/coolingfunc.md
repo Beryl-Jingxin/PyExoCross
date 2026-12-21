@@ -69,7 +69,9 @@ python run.py -p cooling_functions_exoatom.inp
 ```
 ````
 
-## HITRAN
+## HITRAN and HITEMP
+
+The examples below use HITRAN NO data. To use the same examples with HITEMP, set `Database` or `database` to `HITEMP`, update the dataset name and input path, and provide the HITEMP line list and its matching partition function. Keep the same species ID for the same isotopologue.
 
 Use the ¹⁴N¹⁶O line list and its matching partition function in `Data/Database/HITRAN/NO/14N-16O/`, named `NO__14N-16O.par` and `NO__14N-16O.pf`. For a multi-isotopologue file, extract molecule 8, isotopologue 1 first.
 
@@ -97,36 +99,5 @@ python run.py -p cooling_functions_hitran.inp
 {download}`cooling_functions_hitran.ipynb <hitran/cooling_functions_hitran.ipynb>`
 
 ```{notebook-cell} hitran/cooling_functions_hitran.ipynb
-```
-````
-
-## HITEMP
-
-Use the ¹⁴N¹⁶O line list and its matching partition function in `Data/Database/HITEMP/NO/14N-16O/`, named `NO__14N-16O.par` and `NO__14N-16O.pf`. For a multi-isotopologue file, extract molecule 8, isotopologue 1 first.
-
-````{container} px-cli
-**CLI - .inp**
-
-{download}`cooling_functions_hitemp.inp <hitemp/cooling_functions_hitemp.inp>`
-
-```{literalinclude} hitemp/cooling_functions_hitemp.inp
-:language: text
-```
-
-```{rubric} CLI - Command
-:class: command-title
-```
-
-```bash
-python run.py -p cooling_functions_hitemp.inp
-```
-````
-
-````{container} px-python
-**API - .py / .ipynb**
-
-{download}`cooling_functions_hitemp.ipynb <hitemp/cooling_functions_hitemp.ipynb>`
-
-```{notebook-cell} hitemp/cooling_functions_hitemp.ipynb
 ```
 ````

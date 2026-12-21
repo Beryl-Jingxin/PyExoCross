@@ -69,7 +69,9 @@ python run.py -p oscillator_strengths_exoatom.inp
 ```
 ````
 
-## HITRAN
+## HITRAN and HITEMP
+
+The examples below use HITRAN NO data. To use the same examples with HITEMP, set `Database` or `database` to `HITEMP`, update the dataset name and input path, and provide the HITEMP line list and its matching partition function. Keep the same species ID for the same isotopologue.
 
 Use the ¹⁴N¹⁶O line list and its matching partition function in `Data/Database/HITRAN/NO/14N-16O/`, named `NO__14N-16O.par` and `NO__14N-16O.pf`. For a multi-isotopologue file, extract molecule 8, isotopologue 1 first.
 
@@ -97,36 +99,5 @@ python run.py -p oscillator_strengths_hitran.inp
 {download}`oscillator_strengths_hitran.ipynb <hitran/oscillator_strengths_hitran.ipynb>`
 
 ```{notebook-cell} hitran/oscillator_strengths_hitran.ipynb
-```
-````
-
-## HITEMP
-
-Use the ¹⁴N¹⁶O line list and its matching partition function in `Data/Database/HITEMP/NO/14N-16O/`, named `NO__14N-16O.par` and `NO__14N-16O.pf`. For a multi-isotopologue file, extract molecule 8, isotopologue 1 first.
-
-````{container} px-cli
-**CLI - .inp**
-
-{download}`oscillator_strengths_hitemp.inp <hitemp/oscillator_strengths_hitemp.inp>`
-
-```{literalinclude} hitemp/oscillator_strengths_hitemp.inp
-:language: text
-```
-
-```{rubric} CLI - Command
-:class: command-title
-```
-
-```bash
-python run.py -p oscillator_strengths_hitemp.inp
-```
-````
-
-````{container} px-python
-**API - .py / .ipynb**
-
-{download}`oscillator_strengths_hitemp.ipynb <hitemp/oscillator_strengths_hitemp.ipynb>`
-
-```{notebook-cell} hitemp/oscillator_strengths_hitemp.ipynb
 ```
 ````

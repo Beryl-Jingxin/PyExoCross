@@ -11,7 +11,9 @@ import numexpr as ne
 from io import StringIO
 from tqdm.notebook import tqdm
 import warnings
-warnings.simplefilter("ignore", np.ComplexWarning)
+warnings.simplefilter(
+    "ignore", np.exceptions.ComplexWarning if hasattr(np, "exceptions") else np.ComplexWarning
+)
 pd.options.mode.chained_assignment = None
 
 

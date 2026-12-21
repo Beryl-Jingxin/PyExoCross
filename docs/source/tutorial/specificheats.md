@@ -69,7 +69,9 @@ python run.py -p specific_heats_exoatom.inp
 ```
 ````
 
-## HITRAN
+## HITRAN and HITEMP
+
+The examples below use HITRAN NO data. To use the same examples with HITEMP, set `Database` or `database` to `HITEMP`, update the dataset name and input path, and provide the HITEMP line list and its matching partition function. Keep the same species ID for the same isotopologue.
 
 Use the ¹⁴N¹⁶O line list and its matching partition function in `Data/Database/HITRAN/NO/14N-16O/`, named `NO__14N-16O.par` and `NO__14N-16O.pf`. For a multi-isotopologue file, extract molecule 8, isotopologue 1 first.
 
@@ -97,36 +99,5 @@ python run.py -p specific_heats_hitran.inp
 {download}`specific_heats_hitran.ipynb <hitran/specific_heats_hitran.ipynb>`
 
 ```{notebook-cell} hitran/specific_heats_hitran.ipynb
-```
-````
-
-## HITEMP
-
-Use the ¹⁴N¹⁶O line list and its matching partition function in `Data/Database/HITEMP/NO/14N-16O/`, named `NO__14N-16O.par` and `NO__14N-16O.pf`. For a multi-isotopologue file, extract molecule 8, isotopologue 1 first.
-
-````{container} px-cli
-**CLI - .inp**
-
-{download}`specific_heats_hitemp.inp <hitemp/specific_heats_hitemp.inp>`
-
-```{literalinclude} hitemp/specific_heats_hitemp.inp
-:language: text
-```
-
-```{rubric} CLI - Command
-:class: command-title
-```
-
-```bash
-python run.py -p specific_heats_hitemp.inp
-```
-````
-
-````{container} px-python
-**API - .py / .ipynb**
-
-{download}`specific_heats_hitemp.ipynb <hitemp/specific_heats_hitemp.ipynb>`
-
-```{notebook-cell} hitemp/specific_heats_hitemp.ipynb
 ```
 ````

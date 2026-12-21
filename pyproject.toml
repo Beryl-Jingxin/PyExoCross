@@ -9,12 +9,7 @@ description = "A Python package for generating molecular and atomic spectra and 
 readme = "README.md"
 requires-python = ">=3.8,<3.13"
 license = {text = "GPL-3.0"}
-authors = [
-    {
-        name = "Jingxin Zhang",
-        email = "jingxin.zhang.19@ucl.ac.uk"
-    }
-]
+authors = [{name = "Jingxin Zhang", email = "jingxin.zhang.19@ucl.ac.uk"}]
 keywords = ["spectroscopy", "molecule", "atom", "cross section", "exomol", "hitran", "non-LTE"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -30,19 +25,19 @@ classifiers = [
 ]
 
 dependencies = [
-    "numpy>=1.20.0,<2.0.0",
-    "pandas>=1.4.0,<3.0.0",
-    "pyarrow>=10.0.0,<24.0.0",
-    "scipy>=1.7.0,<2.0.0",
-    "matplotlib>=3.5.0,<4.0.0",
-    "tqdm>=4.64.0,<5.0.0",
-    "tabulate>=0.8.9,<1.0.0",
-    "numexpr>=2.7.0,<3.0.0",
-    "astropy>=5.0.0,<7.0.0",
-    "h5py>=3.8,<4.0",
-    "dask>=2022.5.0,<2025.0.0",
-    "pandarallel>=1.6.5,<2.0.0",
-    "requests>=2.25.1,<3.0.0",
+    "numpy>=1.20.0",
+    "pandas>=1.4.0",
+    "pyarrow>=10.0.0",
+    "scipy>=1.7.0",
+    "matplotlib>=3.5.0",
+    "tqdm>=4.64.0",
+    "tabulate>=0.8.9",
+    "numexpr>=2.7.0",
+    "astropy>=5.0.0",
+    "h5py>=3.8",
+    "dask>=2022.5.0",
+    "pandarallel>=1.6.5",
+    "requests>=2.25.1",
 ]
 
 [project.scripts]

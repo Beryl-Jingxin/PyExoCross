@@ -31,7 +31,9 @@ from multiprocessing import Pool, freeze_support
 from scipy.special import voigt_profile, wofz, erf, roots_hermite
 
 import warnings
-warnings.simplefilter("ignore", np.ComplexWarning)
+warnings.simplefilter(
+    "ignore", np.exceptions.ComplexWarning if hasattr(np, "exceptions") else np.ComplexWarning
+)
 pd.options.mode.chained_assignment = None
 
 import matplotlib as mpl
